@@ -1,0 +1,146 @@
+GeneratedMaterial: yeni gelistirilmis golgelendirme (advancedShading)
+=====================================================================
+
+Dosyalar
+--------
+1) GeneratedMaterial.java  -> eski dosyanin yerine komple koy (drop-in).
+2) Bu txt                  -> Utilities.java degisiklikleri + tarifler + notlar.
+
+Eski sahneler degismez: advancedShading varsayilani false, bu durumda
+eski kod aynen calisir. Yeni motoru acmak icin materyale su satiri ekle:
+
+  advancedShading = true;
+
+
+--------------------------------------------------------------
+Utilities.java (2 kucuk degisiklik)
+--------------------------------------------------------------
+
+DEGISIKLIK 1: createMaterialFromText icinde "Generated" blogunun sonunda,
+"return new GeneratedMaterial(...)" yerine:
+
+        GeneratedMaterial gm =
+            new GeneratedMaterial(
+                color1,
+                color2,
+                reflectivity,
+                ior,
+                transparency,
+                shininess,
+                roughness,
+                pattern,
+                patternScale,
+                patternFrequency,
+                materialType,
+                useFresnel,
+                fresnelF0,
+                useNormalMap,
+                useDisplacement,
+                displacementScale);
+        gm.setAdvancedShading(optBoolean(text, "advancedShading", false));
+        return gm;
+
+
+DEGISIKLIK 2: getMaterialTemplate icinde "Generated" sablonunda,
+"#PATTERNS" satirindan hemen once bu satiri ekle:
+
+          + "displacementScale = 0.0;\n"
+          + "advancedShading = false;\n"
+          + "#PATTERNS: ...
+
+
+--------------------------------------------------------------
+Ne degisti (advancedShading = true iken)
+--------------------------------------------------------------
+- materialType artik gercekten etkili: GLASS, METAL, SNOW_GLOBE, CARPET,
+  FABRIC, LEATHER, RUBBER, WOOD, MARBLE, PLASTIC (CUSTOM = PLASTIC gibi).
+  Her tip diffuse / specular / specular rengi / kenar parlamasi / ambient
+  degerlerini belirler.
+- Specular artik beyaz (metalde taban rengi) ve (1-reflectivity)*(1-transparency)
+  ile carpilmiyor. Cam ve aynada parlama noktasi gorunur.
+- roughness: highlight'i genisletir ve zayiflatir.
+- useFresnel: kenarlarda parlama (rim) uretir. fresnelF0 kullanilir.
+- Desenler nesne uzayinda (objectTransform ile). Animasyonda desen nesneyle
+  birlikte gider.
+- Yumusak 3D noise: NOISE, FRACTAL, MARBLE, WOOD_RINGS artik duzgun.
+- CHECKERBOARD, BRICK, DOTS: normalin baskin eksenine gore duzlem secer,
+  duvarda ve kurede sunt gerilmez. BRICK artik harc cizgili.
+- useNormalMap: noise ile yuzey puruzu (bump). Guc = displacementScale
+  (0 ise 0.3).
+- useDisplacement: gercek yer degistirme materyal icinde mumkun degil, onun
+  yerine cukur bolgeler koyulastirilir (cavity). Guc = displacementScale.
+
+
+--------------------------------------------------------------
+Hazir tarifler (hepsinde advancedShading = true)
+--------------------------------------------------------------
+Gecerli degerler parametre ayarlari olarak:
+
+Berrak cam
+  color1 0xFFE8F4FF | materialType GLASS | pattern SOLID
+  reflectivity 0.2 | transparency 0.85 | ior 1.5
+  shininess 300 | roughness 0.0 | useFresnel true | fresnelF0 0.04
+
+Buzlu cam
+  color1 0xFFE8F4FF | materialType GLASS | pattern SOLID
+  reflectivity 0.1 | transparency 0.6 | ior 1.5
+  shininess 60 | roughness 0.6
+  useNormalMap true | displacementScale 0.15 | useFresnel true
+
+Parlak altin
+  color1 0xFFD4AF37 | materialType METAL | pattern SOLID
+  reflectivity 0.45 | transparency 0.0
+  shininess 120 | roughness 0.15
+
+Fircalanmis celik
+  color1 0xFFC0C4CC | materialType METAL | pattern SOLID
+  reflectivity 0.3 | transparency 0.0
+  shininess 40 | roughness 0.5 | useNormalMap true | displacementScale 0.2
+
+Mermer zemin
+  color1 0xFF3A3A3A (damar) | color2 0xFFF2F2F2 (zemin)
+  materialType MARBLE | pattern MARBLE | patternScale 1.0 | patternFrequency 1.0
+  reflectivity 0.15 | transparency 0.0 | shininess 90 | roughness 0.1
+
+Kirmizi lastik
+  color1 0xFFB01818 | materialType RUBBER | pattern SOLID
+  reflectivity 0.0 | transparency 0.0 | shininess 10 | roughness 0.8
+
+Tugla duvar
+  color1 0xFFA0422C (tugla) | color2 0xFFD8D0C0 (harc)
+  materialType PLASTIC | pattern BRICK | patternScale 1.0
+  reflectivity 0.0 | transparency 0.0 | shininess 8 | roughness 0.9
+  useNormalMap true | displacementScale 0.2
+
+Ahsap
+  color1 0xFF8B5A2B | color2 0xFF3E2410
+  materialType WOOD | pattern WOOD_RINGS | patternScale 1.0 | patternFrequency 1.0
+  reflectivity 0.05 | transparency 0.0 | shininess 30 | roughness 0.35
+
+Kar kuresi camı
+  color1 0xFFEAF6FF | materialType SNOW_GLOBE | pattern SOLID
+  reflectivity 0.15 | transparency 0.7 | ior 1.5
+  shininess 150 | roughness 0.2 | useFresnel true
+
+
+--------------------------------------------------------------
+Dikkat / bilinmesi gerekenler
+--------------------------------------------------------------
+1) MuratRayTracer'i gormedim. Yansima ve kirilma agirliklarini tracer'in
+   reflectivity / transparency degerlerinden kendisinin uyguladigini
+   varsaydim (DielectricTextMaterial de boyle calisiyor). Cam hala fazla
+   koyu veya fazla parlak gorunurse MuratRayTracer'i gonder, ona gore
+   ayarlariz. Fresnel'e gore degisen yansima da ancak tracer tarafinda
+   yapilabilir, cunku Material arayuzu reflectivity'yi noktaya gore
+   vermiyor. Burada sadece kenar parlamasi (rim) ile taklit ediliyor.
+2) Kodu derleyip denemedim. MaterialType enum'unun sabitlerini isimle
+   karsilastiriyorum (name()), eksik bir sabit derleme hatasi vermez, o
+   tip PLASTIC gibi davranir.
+3) Desenler nesne uzayinda: SceneParser ve animasyon kodun
+   setObjectTransform(transform.inverse()) cagirdigi icin bu dogru calismali.
+   Animasyonda desen nesneyle gitmiyor veya ters gidiyorsa haber ver, eksen
+   yonunu degistiririz.
+4) Bump (useNormalMap) nesne uzayindaki gradyani dunya normaline uyguluyor.
+   Nesne cok donuyorsa bump yonu hafif kayabilir, oteleme ve olcekte sorun yok.
+5) advancedShading'i varsayilan true yapmak istersen alan tanimindaki
+   "= false" degerini degistir. Ama o zaman eski sahnelerin gorunumu degisir.
