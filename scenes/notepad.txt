@@ -1,0 +1,213 @@
+# =============
+# notepad.txt
+# =============
+
+# Camera Settings
+Camera mainCamera {
+    position = P(0.00, 1.00, 5.00);
+    lookAt = P(0.00, 0.00, -5.00);
+    upVector = V(0.00, 1.00, 0.00);
+    fov = 60.0;
+    orthographic = false;
+    maxRecursionDepth = 1; // Max depth is 4
+    ssGridCount = 1; // Max sampling is 2
+    extraDepth = 0;
+    extraSampling = 0;
+    renderThreads = 1;
+    firstAnimationPoint = P(0.00, 0.00, 0.00);
+    secondAnimationPoint = P(0.00, 0.00, 0.00);
+    reflective = true;
+    refractive = true;
+    shadowsEnabled = true;
+    selfShadowsEnabled = false;
+    useBackgroundColor = false;
+}
+
+# Renderer Settings
+Renderer Settings {
+    width = 512; // Max width is 640
+    height = 512; // Max height is 480
+    backgroundColor = 0xFe0000FF;
+}
+
+# Lighting
+MuratAmbientLight ambient {
+    name = ambient;
+    color = 0xFFFFFFFF;
+    intensity = 1.0;
+    firstAnimationIntensity = 0.0;
+    secondAnimationIntensity = 0.0;
+    positionDelta = [0.0, 0.0, 0.0];
+    colorDelta = [0, 0, 0, 0];
+}
+
+MuratPointLight point {
+    name = point;
+    position = P(2.000, 5.000, 2.000);
+    color = 0xFFFFFFFF;
+    intensity = 1.0;
+    firstAnimationIntensity = 0.0;
+    secondAnimationIntensity = 0.0;
+    positionDelta = [0.0, 0.0, 0.0];
+    colorDelta = [0, 0, 0, 0];
+    constantAttenuation = 1.0;
+    linearAttenuation = 0.1;
+    quadraticAttenuation = 0.01;
+}
+
+# Geometries/Shapes
+Plane plane {
+  name = plane;
+  pointOnPlane = P(0.00, 0.00, 0.00);
+  normal = V(0.00, 1.00, 0.00);
+  transform = translate(0.000, -3.000, 0.000) * rotate(0.000, -0.000, 0.000) * scale(1.000, 1.000, 1.000);
+  firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+  secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+  otherAnimationInfo = ;
+  shadowColor = 0xFF000000;
+  shadowBias = 0.001;
+  isVisibleSpecial = true;
+  isVisible = true;
+  isShadowEnable = false;
+  isShadowOnly = false;
+  isReflective = true;
+  isRefractive = true;
+  material = Checkerboard checker {
+      color1 = 0xFF0000FF;
+      color2 = 0xFFFFffff;
+      size = 0.75;
+      ambientCoeff = 0.35;
+      diffuseCoeff = 0;
+      specularCoeff = 0;
+      shininess = 0;
+      specularColor = 0xFFFFFFFF;
+      reflectivity = 0.0;
+      ior = 0;
+      transparency = 0.0;
+      filterWidth = 0.41;
+  };
+}
+
+EmojiBillboard emojibillboard {
+    name = emojibillboard;
+    width = 14.0;
+    height = 5.0;
+    isRectangle = false;
+    imagePath = "";
+    shadowColor = 0x00000000;
+    shadowBias = 0.001;
+    transform = translate(0, 3.8, -8) * rotate(0, 0, 0) * scale(1, 1, 1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    firstAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    secondAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    otherAnimationInfo = ve0fr;
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowOnly = false;
+    isShadowEnable = true;
+    isReflective = true;
+    isRefractive = true;
+    material = Text text {
+        text = "[u+2764][u+1f499][u+2764]";
+        fontName = default;
+        fontStyle = 1;
+        textSize = 2.5;
+        isReflectedText = false;
+        foregroundColor = 0xFFFf0000;
+        backgroundColor = 0x7700dd00;
+        useGradient = true;
+        gradientColor = 0xFF00D700;
+        gradientAngle = 0;
+        outlineColor = 0xFFeeeeee;
+        outlineWidth = 0.04;
+        lineSpacing = 1.0;
+        align = 1;
+        offsetX = 0.0;
+        offsetY = 0.0;
+    };
+}
+
+EmojiBillboard emojibillboard2 {
+    name = emojibillboard2;
+    width = 5;
+    height = 5;
+    isRectangle = true;
+    imagePath = "textures/turkeyFlag.png";
+    shadowColor = 0x00000000;
+    shadowBias = 0.001;
+    transform = translate(0, -1.1, -2.8) * rotate(-60, 0, 0) * scale(1, 1, 1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    firstAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    secondAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    otherAnimationInfo = ve0fr;
+    isVisibleSpecial = false;
+    isVisible = true;
+    isShadowOnly = false;
+    isShadowEnable = true;
+    isReflective = true;
+    isRefractive = true;
+    material = Text text2 {
+        text = "[u+1f5d2]";
+        fontName = default;
+        fontStyle = 1;
+        textSize = 5.7;
+        isReflectedText = false;
+        foregroundColor = 0xFFFFFFFF;
+        backgroundColor = 0x00000000;
+        useGradient = false;
+        gradientColor = 0xFFFFD700;
+        gradientAngle = 0.0;
+        outlineColor = 0xFF000000;
+        outlineWidth = 0.04;
+        lineSpacing = 1.0;
+        align = 1;
+        offsetX = 0.0;
+        offsetY = 0.20;
+    };
+}
+
+EmojiBillboard emojibillboard3 {
+    name = emojibillboard3;
+    width = 2;
+    height = 2;
+    isRectangle = true;
+    imagePath = "";
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+    transform = translate(0.1, -0.55, 0.2) * rotate(0, 0, -100) * scale(1, 1, 1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    firstAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    secondAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    otherAnimationInfo = ve0fr;
+    isVisibleSpecial = false;
+    isVisible = true;
+    isShadowOnly = false;
+    isShadowEnable = true;
+    isReflective = true;
+    isRefractive = true;
+    material = Text text3 {
+        text = "[u+270d][u+fe0f]";
+        fontName = default;
+        fontStyle = 1;
+        textSize = 2;
+        isReflectedText = false;
+        foregroundColor = 0xFFFFFFFF;
+        backgroundColor = 0x00000000;
+        useGradient = false;
+        gradientColor = 0xFFFFD700;
+        gradientAngle = 0.0;
+        outlineColor = 0xFF000000;
+        outlineWidth = 0.04;
+        lineSpacing = 1.0;
+        align = 1;
+        offsetX = 0.04;
+        offsetY = 0.10;
+    };
+}
+
+# Overlays
+
+-END-

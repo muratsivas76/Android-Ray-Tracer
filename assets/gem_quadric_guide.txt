@@ -1,0 +1,185 @@
+GEM AND QUADRIC SHAPES - USER GUIDE
+===================================
+
+Two new shapes for elenaRT. Both follow the usual EMShape conventions: transform,
+firstAnim_/secondAnim_ transforms, shadowColor, shadowBias, the visibility flags and a
+material block. Both round-trip through toString() / scene file parsing.
+
+
+1. GEM
+------
+A brilliant-cut gemstone built from planes: a flat table on top, a crown (main facets and
+half-step facets), a thin girdle, and a pavilion (main facets and half-step facets) that
+ends in a point (the culet) at the bottom. The solid is convex, so every ray enters and
+leaves it exactly once, which makes it a very good partner for dielectric materials.
+
+Parameters
+  radius           Girdle radius (default 1.0). The whole stone scales with it.
+  facets           Number of facets around the stone, 3..32 (default 8).
+                   Higher values look rounder; 8 is classic, 16-32 is "round brilliant".
+  tableRatio       Table radius / girdle radius, 0.3..0.9 (default 0.56).
+  crownHeight      Crown height relative to radius (default 0.32).
+  pavilionDepth    Pavilion depth relative to radius (default 0.86).
+  girdleThickness  Thickness of the straight girdle band (default 0.04).
+
+The stone sits centered on its local origin (girdle at y = 0, table up, culet down).
+Use translate(x, radius * 0.86 + floorY, z) to rest the point on a floor.
+
+Minimal scene block
+  Gem diamond {
+      name = diamond;
+      radius = 1.0;
+      facets = 8;
+      tableRatio = 0.56;
+      crownHeight = 0.32;
+      pavilionDepth = 0.86;
+      girdleThickness = 0.04;
+
+      transform = translate(0.000, 1.000, 0.000) * rotate(0.000, 15.000, 0.000) * scale(1.000, 1.000, 1.000);
+      firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+      secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+      otherAnimationInfo = ;
+
+      shadowColor = 0x40808080;
+      shadowBias = 0.001;
+
+      isVisibleSpecial = true;
+      isVisible = true;
+      isShadowEnable = true;
+      isShadowOnly = false;
+      isReflective = true;
+      isRefractive = true;
+
+      material = PureDielectricMaterial pdm {
+          glassColor = 0xFFFFFFFF;
+          specularColor = 0xFFFFFFFF;
+          ior = 2.42;
+          transparency = 1.0;
+          absorptionDistance = 12.0;
+          shininess = 600.0;
+          specularStrength = 1.0;
+          upperHemisphereColor = false;
+          trappedLightLevel = 0.4;
+      };
+  }
+
+Interesting examples (change only the listed values of the block above)
+  Diamond      ior = 2.42, glassColor = 0xFFFFFFFF, facets = 8.
+               Use a high trappedLightLevel (0.4) so total internal reflection sparkles.
+  Ruby         ior = 1.77, glassColor = 0xFFE0103A, absorptionDistance = 2.5, radius = 1.2.
+  Emerald      ior = 1.58, glassColor = 0xFF10C060, tableRatio = 0.7, crownHeight = 0.25
+               (a flatter "step-cut" look), facets = 8.
+  Sapphire     ior = 1.77, glassColor = 0xFF1030D0, facets = 12.
+  Round gem    facets = 32, tableRatio = 0.55. Almost a faceted ball.
+  Triangle gem facets = 3, tableRatio = 0.5. A crystal "shard".
+  Flat shard   scale(1.0, 0.4, 1.0) in the transform: a squashed, wide gem.
+  Gem cluster  Several Gems with different facets and rotate(...) values, placed close
+               together; they refract each other's light.
+  Stained gem  Put a StainedGlassMaterial on a Gem for a multi-colored cut stone.
+
+Tips
+  - The material should be dielectric (PureDielectricMaterial or a subclass) to look like a
+    gem. A Phong material gives a plain faceted solid.
+  - maxRecursionDepth of 4 or more is recommended; gems need many internal bounces.
+  - Odd facets values (5, 7, 9) give asymmetric, more "crystal" looking stones.
+  - Keep shadowColor semi-transparent (for example 0x40808080) for light colored shadows.
+  - Wide, thin stones (small crownHeight and pavilionDepth) behave like glass lenses.
+
+
+2. QUADRIC
+----------
+A superquadric: a family of solids that morphs between a box, a sphere, a pillow and a
+star-like shape using two exponents. Implicit form:
+
+  ( |x/rx|^(2/e2) + |z/rz|^(2/e2) ) ^ (e2/e1) + |y/ry|^(2/e1) = 1
+
+Parameters
+  radiusX, radiusY, radiusZ  Half sizes along the local axes (default 1.0 each).
+  exponent1                  Shape of the vertical profile (north-south), 0.1..2.0.
+  exponent2                  Shape of the horizontal section (east-west), 0.1..2.0.
+
+How the exponents behave
+  1.0, 1.0     Sphere (ellipsoid when the radii differ).
+  < 1.0        Squarer. 0.5 is a rounded cube, 0.2 is almost a sharp box.
+  0.1          Nearly perfect box (very sharp edges; slower to render).
+  > 1.0        Concave: pinched, star-like, "pillow" or astroid shapes.
+               2.0 gives a pointed octahedron-like star in each axis.
+  e1 != e2     Mixed shapes: for example (1.0, 0.4) is a cylinder-like capsule with square
+               cross-section, (0.4, 1.0) is a round-edged disc/barrel.
+Shapes with both exponents <= 1.0 are convex and are rendered faster and more robustly.
+
+Minimal scene block
+  Quadric roundedBox {
+      name = roundedBox;
+      radiusX = 0.9;
+      radiusY = 0.9;
+      radiusZ = 0.9;
+      exponent1 = 0.5;
+      exponent2 = 0.5;
+
+      transform = translate(0.000, 0.900, 0.000) * rotate(20.000, 25.000, 0.000) * scale(1.000, 1.000, 1.000);
+      firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+      secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+      otherAnimationInfo = ;
+
+      shadowColor = 0xFF000000;
+      shadowBias = 0.001;
+
+      isVisibleSpecial = true;
+      isVisible = true;
+      isShadowEnable = true;
+      isShadowOnly = false;
+      isReflective = true;
+      isRefractive = true;
+
+      material = PhongMaterial phongmaterial {
+          diffuseColor = 0xFF4080E0;
+          specularColor = 0xFFFFFFFF;
+          shininess = 60;
+          ambientCoefficient = 0.25;
+          diffuseCoefficient = 0.8;
+          specularCoefficient = 0.25;
+          reflectivity = 0.08;
+          ior = 1.0;
+          transparency = 0.0;
+          wrap = 0.0;
+          fresnelSpecular = 0.0;
+          rimStrength = 0.0;
+          rimPower = 3.0;
+      };
+  }
+
+Interesting examples (exponent1, exponent2 and radii)
+  Sphere           1.0, 1.0, radii 1,1,1.
+  Egg / ellipsoid  1.0, 1.0, radiusX = 0.7, radiusY = 1.1, radiusZ = 0.7.
+  Rounded cube     0.5, 0.5. Great as a soft toy block, or as a glass block with a
+                   PureDielectricMaterial (it refracts more softly than a Box).
+  Sharp cube       0.15, 0.15. Almost a Box, but with a tiny rounded edge that catches
+                   highlights.
+  Square capsule   1.0, 0.4 with radiusY = 1.4: a pill with a squarish section.
+  Barrel / drum    0.4, 1.0 with radiusY = 0.6: round from above, boxy from the side.
+  Pillow           0.6, 0.6, radiusY = 0.4, radiusX = radiusZ = 1.2: a soft cushion.
+  Star / astroid   1.6, 1.6 (up to 2.0). A pinched four-armed solid; very dramatic in glass.
+  Spinning top     2.0, 1.0: pointed at the poles, round around the equator.
+  Glass pebble     0.8, 0.8 with PureDielectricMaterial, ior = 1.5, small absorption.
+  Animated morph   Use two scene variants (e.g. exponent 1.0 and 0.2) for a morph sequence.
+
+Tips
+  - Non-uniform scale works (scale(1, 2, 1) in the transform) but you can also use
+    radiusX/Y/Z; they are equivalent for rendering and the radii keep the bounding box tight.
+  - Very small exponents (0.1) and very large ones (2.0) are the slowest cases.
+  - Concave shapes (exponent > 1.0) can show thin grazing artifacts at the sharp tips;
+    use extra anti-aliasing (ssGridCount) if the points look noisy.
+  - Intersection is numerical (sampling and bisection), so for speed keep the
+    bounding box close to the shape; avoid very large radii that are mostly empty.
+
+
+3. SAMPLE SCENES
+----------------
+  scenes/gems.txt      Diamond, ruby, emerald (Gem) and a stained glass sphere.
+  scenes/quadrics.txt  Five quadrics, from sphere to star, on a checkerboard floor.
+  scenes/vitray.txt    A stained glass window (StainedGlassMaterial on a thin Box).
+
+All three use PureDielectricMaterial / StainedGlassMaterial / PhongMaterial, so they work
+with the existing material and light blocks unchanged. Suggested render settings:
+maxRecursionDepth = 4 and ssGridCount = 2 on a device that allows it.

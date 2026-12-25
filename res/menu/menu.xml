@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Popup menu structure for Ray Tracer Android application -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Group 1: View & Preferences -->
+    <group android:id="@+id/group_view">
+        <item
+            android:id="@+id/menu_themes"
+            android:icon="@android:drawable/ic_menu_preferences"
+            android:title="Theme" />
+        <item
+            android:id="@+id/menu_clear_all"
+            android:icon="@android:drawable/ic_menu_delete"
+            android:title="Clear All" />
+    </group>
+
+    <!-- Group 2: File Operations -->
+    <group android:id="@+id/group_file">
+        <item
+            android:id="@+id/menu_show_text_file"
+            android:icon="@android:drawable/ic_menu_view"
+            android:title="Show Text File" />
+        <item
+            android:id="@+id/menu_trim_final"
+            android:icon="@android:drawable/ic_menu_crop"
+            android:title="Trim Final" />
+    </group>
+
+    <!-- Group 3: Search & Text -->
+    <group android:id="@+id/group_search">
+        <item
+            android:id="@+id/menu_change_find_term"
+            android:icon="@android:drawable/ic_menu_search"
+            android:title="Change Find Term" />
+        <item
+            android:id="@+id/menu_find"
+            android:icon="@android:drawable/ic_menu_search"
+            android:title="Find" />
+        <item
+            android:id="@+id/menu_regex"
+            android:icon="@android:drawable/ic_menu_edit"
+            android:title="Regex" />
+    </group>
+
+    <!-- Group 4: Scene & Objects -->
+    <group android:id="@+id/group_scene">
+        <item
+            android:id="@+id/menu_animation"
+            android:icon="@android:drawable/ic_menu_gallery"
+            android:title="Animation" />
+        <item
+            android:id="@+id/menu_change_material"
+            android:icon="@android:drawable/ic_menu_edit"
+            android:title="Change Material" />
+        <item
+            android:id="@+id/menu_delete_object"
+            android:icon="@android:drawable/ic_menu_delete"
+            android:title="Delete Object" />
+    </group>
+
+    <!-- Group 5: App Actions -->
+    <group android:id="@+id/group_app">
+        <item
+            android:id="@+id/menu_share"
+            android:icon="@android:drawable/ic_menu_share"
+            android:title="Share" />
+        <item
+            android:id="@+id/menu_exit"
+            android:icon="@android:drawable/ic_lock_power_off"
+            android:title="Exit" />
+    </group>
+
+</menu>

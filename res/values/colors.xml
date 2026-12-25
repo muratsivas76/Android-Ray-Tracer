@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Color palette for Ray Tracer Android application -->
+<resources>
+    <color name="bg_main">#F5F5F7</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="text_primary">#1A1A1A</color>
+    
+    <!-- Button Colors -->
+    <color name="btn_orange">#FF9800</color>
+    <color name="btn_green">#388E3C</color>
+    <color name="btn_teal">#00838F</color>
+    <color name="btn_purple">#6A1B9A</color>
+    <color name="btn_blue">#1976D2</color>
+</resources>

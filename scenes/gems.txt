@@ -1,0 +1,260 @@
+# =======
+# gems.txt - brilliant cut Gem shapes with PureDielectric and StainedGlass
+# =======
+
+Camera mainCamera {
+    position = P(0.00, 2.60, 8.20);
+    lookAt = P(0.00, 0.90, 0.00);
+    upVector = V(0.00, 1.00, 0.00);
+    fov = 46;
+    orthographic = false;
+    maxRecursionDepth = 4;
+    ssGridCount = 2;
+    extraDepth = 0;
+    extraSampling = 0;
+    renderThreads = 4;
+    firstAnimationPoint = P(0.00, 0.00, 0.00);
+    secondAnimationPoint = P(0.00, 0.00, 0.00);
+    reflective = true;
+    refractive = true;
+    shadowsEnabled = true;
+    selfShadowsEnabled = false;
+    useBackgroundColor = true;
+}
+
+Renderer Settings {
+    width = 960;
+    height = 600;
+    backgroundColor = 0xFFC8DDF2;
+}
+
+MuratAmbientLight ambient {
+        name = ambient;
+        color = 0xFFFFFFFF;
+        intensity = 0.5;
+        firstAnimationIntensity = 0.0;
+        secondAnimationIntensity = 0.0;
+        positionDelta = [0.0, 0.0, 0.0];
+        colorDelta = [0, 0, 0, 0];
+    }
+
+MuratPointLight key {
+        name = key;
+        position = P(3.50, 7.00, 5.00);
+        color = 0xFFFFFFFF;
+        intensity = 1.0;
+        firstAnimationIntensity = 0.0;
+        secondAnimationIntensity = 0.0;
+        positionDelta = [0.0, 0.0, 0.0];
+        colorDelta = [0, 0, 0, 0];
+        constantAttenuation = 1.0;
+        linearAttenuation = 0.0;
+        quadraticAttenuation = 0.0;
+    }
+
+MuratPointLight fill {
+        name = fill;
+        position = P(-5.00, 4.00, 4.00);
+        color = 0xFFFFE8D0;
+        intensity = 0.5;
+        firstAnimationIntensity = 0.0;
+        secondAnimationIntensity = 0.0;
+        positionDelta = [0.0, 0.0, 0.0];
+        colorDelta = [0, 0, 0, 0];
+        constantAttenuation = 1.0;
+        linearAttenuation = 0.0;
+        quadraticAttenuation = 0.0;
+    }
+
+Box floor {
+    name = floor;
+    width = 40;
+    height = 0.2;
+    depth = 30;
+
+    transform = translate(0.000, -0.100, 0.000) * rotate(0.000, 0.000, 0.000) * scale(1.000, 1.000, 1.000);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    otherAnimationInfo = ;
+
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowEnable = false;
+    isShadowOnly = false;
+    isReflective = true;
+    isRefractive = true;
+
+    material = CheckerboardMaterial checkerboardmaterial {
+        color1 = 0xFFF2F2F2;
+        color2 = 0xFF3A4A66;
+        size = 1.0;
+        ambientCoeff = 0.5;
+        diffuseCoeff = 0.8;
+        specularCoeff = 0.1;
+        shininess = 32.0;
+        specularColor = 0xFFFFFFFF;
+        reflectivity = 0.12;
+        ior = 1.0;
+        transparency = 0.0;
+    };
+}
+
+Gem diamond {
+    name = diamond;
+    radius = 1.0;
+    facets = 8;
+    tableRatio = 0.56;
+    crownHeight = 0.32;
+    pavilionDepth = 0.86;
+    girdleThickness = 0.04;
+
+    transform = translate(-2.600, 1.000, 0.000) * rotate(0.000, 15.000, 0.000) * scale(1.000, 1.000, 1.000);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    otherAnimationInfo = ;
+
+    shadowColor = 0x40808080;
+    shadowBias = 0.001;
+
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowEnable = true;
+    isShadowOnly = false;
+    isReflective = true;
+    isRefractive = true;
+
+    material = PureDielectricMaterial pdm {
+        glassColor = 0xFFFFFFFF;
+        specularColor = 0xFFFFFFFF;
+        ior = 2.42;
+        transparency = 1.0;
+        absorptionDistance = 12.0;
+        shininess = 600.0;
+        specularStrength = 1.0;
+        upperHemisphereColor = false;
+        trappedLightLevel = 0.4;
+    };
+}
+
+Gem ruby {
+    name = ruby;
+    radius = 1.2;
+    facets = 10;
+    tableRatio = 0.56;
+    crownHeight = 0.32;
+    pavilionDepth = 0.86;
+    girdleThickness = 0.04;
+
+    transform = translate(0.000, 1.150, 0.000) * rotate(0.000, 10.000, 0.000) * scale(1.000, 1.000, 1.000);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    otherAnimationInfo = ;
+
+    shadowColor = 0x40808080;
+    shadowBias = 0.001;
+
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowEnable = true;
+    isShadowOnly = false;
+    isReflective = true;
+    isRefractive = true;
+
+    material = PureDielectricMaterial pdm {
+        glassColor = 0xFFFF3050;
+        specularColor = 0xFFFFFFFF;
+        ior = 1.77;
+        transparency = 1.0;
+        absorptionDistance = 1.6;
+        shininess = 600.0;
+        specularStrength = 1.0;
+        upperHemisphereColor = false;
+        trappedLightLevel = 0.4;
+    };
+}
+
+Gem emerald {
+    name = emerald;
+    radius = 1.0;
+    facets = 6;
+    tableRatio = 0.56;
+    crownHeight = 0.32;
+    pavilionDepth = 0.86;
+    girdleThickness = 0.04;
+
+    transform = translate(2.700, 0.950, 0.000) * rotate(0.000, 20.000, 0.000) * scale(1.000, 1.000, 1.000);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    otherAnimationInfo = ;
+
+    shadowColor = 0x40808080;
+    shadowBias = 0.001;
+
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowEnable = true;
+    isShadowOnly = false;
+    isReflective = true;
+    isRefractive = true;
+
+    material = PureDielectricMaterial pdm {
+        glassColor = 0xFF30E080;
+        specularColor = 0xFFFFFFFF;
+        ior = 1.58;
+        transparency = 1.0;
+        absorptionDistance = 1.8;
+        shininess = 600.0;
+        specularStrength = 1.0;
+        upperHemisphereColor = false;
+        trappedLightLevel = 0.4;
+    };
+}
+
+Sphere vitraySphere {
+    name = vitraySphere;
+    radius = 0.8;
+
+    transform = translate(-1.200, 0.800, 2.800) * rotate(0.000, 0.000, 0.000) * scale(1.000, 1.000, 1.000);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    otherAnimationInfo = ;
+
+    shadowColor = 0x40808080;
+    shadowBias = 0.001;
+
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowEnable = true;
+    isShadowOnly = false;
+    isReflective = true;
+    isRefractive = true;
+
+    material = StainedGlassMaterial sgm {
+        glassColor = 0xFFFFFFFF;
+        specularColor = 0xFFFFFFFF;
+        ior = 1.52;
+        transparency = 0.95;
+        absorptionDistance = 4.0;
+        shininess = 600.0;
+        specularStrength = 1.0;
+        upperHemisphereColor = false;
+        trappedLightLevel = 0.4;
+        cellSize = 0.6;
+        leadWidth = 0.018;
+        leadColor = 0xFF1A1A1E;
+        leadAmbient = 0.35;
+        seed = 3;
+        projection = 1;
+        paneVariation = 0.25;
+        coloredShadows = true;
+        shadowTransmission = 0.9;
+        paneColors = [0xFFE0112B, 0xFF1F4FE0, 0xFF14B84B, 0xFFFFB30D, 0xFF9F26D9, 0xFF0DB8C7, 0xFFFF590D, 0xFFF2338C];
+    };
+}
+
+# Overlays
+
+-END-
