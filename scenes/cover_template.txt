@@ -1,0 +1,189 @@
+# =============
+# cover_template.txt
+# =============
+
+# Camera Settings
+Camera mainCamera {
+    position = P(0.00, 1.00, 5.00);
+    lookAt = P(0.00, 0.00, -5.00);
+    upVector = V(0.00, 1.00, 0.00);
+    fov = 60.0;
+    orthographic = false;
+    maxRecursionDepth = 1; // Max depth is 4
+    ssGridCount = 1; // Max sampling is 2
+    extraDepth = 0;
+    extraSampling = 0;
+    renderThreads = 1;
+    firstAnimationPoint = P(0.00, 0.00, 0.00);
+    secondAnimationPoint = P(0.00, 0.00, 0.00);
+    reflective = true;
+    refractive = true;
+    shadowsEnabled = true;
+    selfShadowsEnabled = false;
+    useBackgroundColor = false;
+}
+
+# Renderer Settings
+Renderer Settings {
+    width = 195; // Max width is 640
+    height = 285; // Max height is 480
+    backgroundColor = 0xFe222222;
+}
+
+# Lighting
+MuratAmbientLight ambient {
+    name = ambient;
+    color = 0xFFFFFFFF;
+    intensity = 1.0;
+    firstAnimationIntensity = 0.0;
+    secondAnimationIntensity = 0.0;
+    positionDelta = [0.0, 0.0, 0.0];
+    colorDelta = [0, 0, 0, 0];
+}
+
+MuratPointLight point {
+    name = point;
+    position = P(2.000, 5.000, 2.000);
+    color = 0xFFFFFFFF;
+    intensity = 1.0;
+    firstAnimationIntensity = 0.0;
+    secondAnimationIntensity = 0.0;
+    positionDelta = [0.0, 0.0, 0.0];
+    colorDelta = [0, 0, 0, 0];
+    constantAttenuation = 1.0;
+    linearAttenuation = 0.1;
+    quadraticAttenuation = 0.01;
+}
+
+# Geometries/Shapes
+Plane plane {
+  name = plane;
+  pointOnPlane = P(0.00, 0.00, 0.00);
+  normal = V(0.00, 1.00, 0.00);
+  transform = translate(0.000, -7.2000, 0.000) * rotate(0.000, -0.000, 0.000) * scale(1.000, 1.000, 1.000);
+  firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+  secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+  otherAnimationInfo = ;
+  shadowColor = 0xFF000000;
+  shadowBias = 0.001;
+  isVisibleSpecial = true;
+  isVisible = true;
+  isShadowEnable = false;
+  isShadowOnly = false;
+  isReflective = true;
+  isRefractive = true;
+  material = GeneratedMaterial naturalwood {
+        color1 = 0xFF8B5A2B;
+        color2 = 0xFF3E2410;
+        ior = 1.0;
+        reflectivity = 0.05;
+        transparency = 0.0;
+        shininess = 32.0;
+        roughness = 0.35;
+        pattern = WOOD_RINGS;
+        patternScale = 1.0;
+        patternFrequency = 1.0;
+        materialType = WOOD;
+        useFresnel = false;
+        fresnelF0 = 0.04;
+        useNormalMap = true;
+        useDisplacement = false;
+        displacementScale = 0.12;
+        ambientCoeff = 2.5;
+        diffuseCoeff = 1.05;
+        specularCoeff = 0.9;
+        advancedShading = true;
+        useImageOverlay = false;
+        imagePath = "textures/turkeyFlag.png";
+        imageWidth = 256;
+        imageHeight = 256;
+        imageUOffset = 0;
+        imageVOffset = 0;
+        useTextOverlay = false;
+        word = ;
+        textColor = 0xFFFFFFFF;
+        gradientColor = 0x00000000;
+        gradientType = horizontal;
+        fontFamily = Arial;
+        fontStyle = 1;
+        fontSize = 120;
+        textUOffset = 0;
+        textVOffset = 0;
+  };
+}
+
+EmojiBillboard emojibillboard {
+    name = emojibillboard;
+    width = 6.0;
+    height = 5.0;
+    isRectangle = false;
+    imagePath = "textures/x8_star.png";
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+    transform = translate(0, -4.4, -8) * rotate(0, 0, 0) * scale(1, 1, 1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    firstAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    secondAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    otherAnimationInfo = ve0fr;
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowOnly = false;
+    isShadowEnable = true;
+    isReflective = true;
+    isRefractive = true;
+    material = TransparentPNG tpng {
+        imagePath = "textures/x8_star.png";
+        billboardWidth = 5.0;
+        billboardHeight = 5.0;
+        uOffset = 0.0;
+        vOffset = 0.0;
+        uScale = 1.0;
+        vScale = 1.0;
+        smoothSampling = true;
+        isRepeatTexture = false;
+    };
+}
+
+Disc disc {
+    name = disc;
+    radius = 0.4;
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+    transform = translate(0, -1.05, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    firstAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    secondAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    otherAnimationInfo = ve0fr;
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowOnly = false;
+    isShadowEnable = true;
+    isReflective = true;
+    isRefractive = true;
+    material = Text text {
+        text = ar:::D;
+        fontName = arabic;
+        fontStyle = 1;
+        textSize = 1;
+        isReflectedText = false;
+        foregroundColor = 0xFFFFFFFF;
+        backgroundColor = 0x00000000;
+        useGradient = false;
+        gradientColor = 0xFFFFD700;
+        gradientAngle = 0.0;
+        outlineColor = 0xFF000000;
+        outlineWidth = 0.05;
+        lineSpacing = 1.0;
+        align = 1; //0,1,2 -> left, center, right
+        offsetX = -0.05;
+        offsetY = 0.03;
+    };
+}
+
+
+
+# Overlays
+
+-END-

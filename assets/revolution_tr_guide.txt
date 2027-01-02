@@ -1,0 +1,196 @@
+REVOLUTION REHBERİ
+==================
+
+Revolution, bir 2B profili Y ekseni etrafında 360 derece döndürerek katı cisim
+üretir (torna / lathe). Çay bardağı, vazo, kadeh, kase, satranç taşı, minare,
+topaç, tabak... hepsi tek sınıftır. Hepsi Java'da aynı şekilde çalışır:
+CSG'de kullanılabilir, içi boş cisimlerde kırılma (cam) çalışır.
+
+
+1) PROFİL (profile) NEDİR?
+--------------------------
+profile = [r0, y0, r1, y1, r2, y2, ...];
+
+Liste ÇİFTLERDEN oluşur: (r, y), (r, y), ...
+  r = eksenden (Y ekseninden) yatay uzaklık. Yarıçap gibi düşün. 0 = tam eksen.
+  y = yükseklik. Yukarı doğru artar. (Sahnede Y yukarı eksendir.)
+
+Örnek: [0, 0,  1, 0,  1, 2,  0, 2]  ->  4 nokta:
+   (0,0) eksen, dipte
+   (1,0) dipte, yarıçap 1
+   (1,2) yukarıda, yarıçap 1
+   (0,2) tepede, eksen
+Bu yolu sırayla gez, sonra Y etrafında döndür: yarıçapı 1, boyu 2 olan SİLİNDİR.
+
+Kurallar:
+  - En az 2 nokta (4 sayı) gerekir. Sayı adedi çift olmalı.
+  - r negatif verilirse mutlak değeri alınır.
+  - Yol eksenden başlayıp eksende bitiyorsa doğrudan kapalı bir cisimdir.
+  - Eksende başlamıyor/bitmiyorsa, uçlar otomatik olarak eksene bağlanır
+    (başlangıç ve bitiş yüksekliğinde). Yani [1,0, 0,2] bir KONİ verir.
+  - Eksen üzerindeki kenarlar yüzey sayılmaz (iç tarafı dolduran bir "duvar"
+    oluşmaz). Bu sayede iki ucu da eksende olan kenar sorun çıkarmaz.
+  - Profil kendi kendini KESMEMELİ (8 gibi). Kesen profilde çift/tek kuralı
+    yüzünden boş delikler oluşur.
+  - Cisim y=ilk noktanın yüksekliği'ndan başlar; merkez ortada değildir.
+    Yerleştirmek için transform = translate(...) kullan.
+  - Birimler sahne birimidir. Büyütmek için transform'daki scale(...) kullan.
+
+İÇİ BOŞ CİSİM (bardak, vazo, kase) NASIL ÇİZİLİR?
+  Dış duvarı aşağıdan yukarı ÇIK, ağzı döndür, iç duvarı yukarıdan aşağı İN,
+  sonra iç tabanda eksende bitir. Duvar kalınlığı = dış ve iç yarıçap farkı.
+  Duvar kalınlığı en az ~0.03 olsun, daha ince olursa yüzey yakalanmayabilir.
+
+HALKA / SİMİT / BORU (eksene değmeyen kesit):
+  Kesiti kapalı bir dörtgen olarak ver, ilk nokta sona tekrar yazılır:
+  [0.6, 0,  1.0, 0,  1.0, 0.3,  0.6, 0.3,  0.6, 0]
+  -> içi delik, kalınlığı 0.3 olan düz halka (rondela).
+
+
+2) smooth (true / false)
+------------------------
+smooth = false;  Noktalar düz çizgilerle birleştirilir. Keskin kenarlar, koni,
+                 silindir, ağız kenarı için ideal.
+smooth = true;   Noktalardan geçen yumuşak (Catmull-Rom) bir eğri kullanılır.
+                 Vazo, kadeh, kase gibi yuvarlak formlar için. Az sayıda nokta
+                 yeter (8-12). Keskin köşe istersen yan yana iki yakın nokta
+                 koy (örnek: 2.5 ve 2.49 yüksekliğinde).
+
+
+3) SAHNE BLOĞU
+--------------
+Revolution revolution {
+    name = revolution;
+    profile = [0.0, 0.0, 0.45, 0.0, 0.3, 0.55, 0.5, 1.2, 0.46, 1.2, 0.27, 0.57, 0.0, 0.08];
+    smooth = false;
+
+    transform = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    ... (diğer alanlar Torus ile aynı: animasyon, gölge, isVisible ... )
+    material = ...;
+}
+
+profile alanı tek satır "[ ... ];" şeklindedir, sayılar virgülle ayrılır.
+Java'da: new Revolution(new double[] {0,0, 1,0, 1,2, 0,2});
+         new Revolution(profile, true);   // smooth
+         rev.setProfile(...) / rev.setSmooth(true)
+
+
+4) ÖRNEK ŞEKİLLER
+-----------------
+(Hepsi y=0'dan başlar. Hepsi denendi, ray ile doğrulandı.)
+
+a) Çay bardağı (varsayılan şekil), smooth = false
+   profile = [0, 0,  0.45, 0,  0.30, 0.55,  0.50, 1.20,  0.46, 1.20,  0.27, 0.57,  0, 0.08];
+   Dış: dipten (0.45) belde (0.30) ağza (0.50). Ağız kenarı 1.20'de 0.04
+   kalınlığında. İç: yukarıdan aşağı, iç taban y=0.08'de.
+
+b) Silindir  (yarıçap 1, boy 2)
+   profile = [0, 0,  1, 0,  1, 2,  0, 2];
+
+c) Koni  (taban yarıçapı 1, yükseklik 2)
+   profile = [1, 0,  0, 2];
+   (Başlangıç eksende değil, otomatik kapatılır.)
+
+d) Topaç (elmas/üçgen kesit)
+   profile = [0, 0,  0.9, 0.8,  0.2, 1.4,  0, 1.5];
+
+e) Vazo, smooth = true
+   profile = [0, 0,  0.5, 0,  0.9, 0.8,  0.4, 1.8,  0.55, 2.3,  0.6, 2.5,
+              0.5, 2.5,  0.35, 2.3,  0.8, 0.9,  0, 0.1];
+   Önce dış (0.5 -> 0.9 geniş karın -> 0.4 dar boyun -> 0.6 ağız), sonra
+   0.5, 2.5'ten iç tarafa dönüp aşağı iner. Ağız kenarı y=2.5 civarındadır.
+
+f) Kadeh, smooth = true
+   profile = [0, 0,  0.6, 0,  0.1, 0.15,  0.08, 1.3,  0.9, 2.0,  0.95, 3.0,
+              0.85, 3.0,  0.8, 2.1,  0, 1.4];
+   Ayak (0.6) -> ince sap (0.08) -> kadeh gövdesi (0.9..0.95) -> ağız (y=3.0),
+   iç yüzey aşağı iner, iç taban y=1.4'te eksende biter.
+
+g) Kase, smooth = true
+   profile = [0, 0,  0.4, 0,  1.2, 0.9,  1.15, 0.95,  0.35, 0.08,  0, 0.08];
+
+h) Satranç piyonu, smooth = true
+   profile = [0, 0,  0.6, 0,  0.6, 0.15,  0.35, 0.35,  0.25, 1.0,  0.4, 1.1,
+              0.3, 1.2,  0.35, 1.5,  0.3, 1.8,  0, 2.0];
+
+i) Minare, smooth = false
+   profile = [0, 0,  0.5, 0,  0.4, 0.3,  0.25, 4.0,  0.38, 4.0,  0.3, 4.1,
+              0.38, 4.4,  0, 6.0];
+   Gövde (0.5 -> 0.25), şerefe (balkon) 4.0-4.4 arasında genişler,
+   sonra sivri kubbe/ucu 6.0'da kapanır.
+
+j) Düz halka (rondela)
+   profile = [0.6, 0,  1.0, 0,  1.0, 0.3,  0.6, 0.3,  0.6, 0];
+
+k) Tabak (düz kenarlı), smooth = false
+   profile = [0, 0,  0.8, 0,  1.5, 0.12,  1.5, 0.18,  0.75, 0.1,  0, 0.1];
+   Dış taban 0.8'den kenara 1.5'e çıkar, kenar 0.06 kalınlığında döner,
+   iç yüzey aşağı inip iç tabanda eksende biter.
+
+l) Kâse (kalın duvarlı, smooth = false)
+   profile = [0, 0,  0.6, 0,  1.0, 0.6,  1.0, 0.75,  0.55, 0.15,  0, 0.15];
+   Dış duvar 0.6 -> 1.0, ağız 0.15 kalınlığında, iç taban y=0.15'te.
+
+m) Şişe (dar boyunlu), smooth = true
+   profile = [0, 0,  0.55, 0,  0.6, 1.2,  0.25, 1.8,  0.22, 2.4,  0.3, 2.5,
+              0.25, 2.5,  0.2, 1.8,  0.5, 1.2,  0, 0.1];
+   Geniş gövde (0.6) -> omuz -> dar boyun (0.22) -> ağız kenarı, iç yüzey
+   aşağı iner.
+
+n) Mum ve mumluk, smooth = false
+   profile = [0, 0,  0.9, 0,  0.9, 0.2,  0.35, 0.25,  0.3, 1.5,  0.28, 1.55,  0, 1.55];
+   Geniş taban (0.9), ince mum gövdesi (0.3), üstte düz tepe.
+
+o) Kesik koni (frustum), smooth = false
+   profile = [0, 0,  1.0, 0,  0.5, 2.0,  0, 2.0];
+   Taban yarıçapı 1, üst yarıçapı 0.5, yükseklik 2.
+
+p) Küre (yaklaşık, smooth = true)
+   profile = [0, 0,  0.5, 0.05,  0.85, 0.3,  1.0, 0.7,  0.85, 1.1,  0.5, 1.35,  0, 1.4];
+   Yarım daire profilinin döndürülmesiyle küremsi cisim.
+
+q) Çan (kilise çanı), smooth = true
+   profile = [0, 0,  0.9, 0,  1.0, 0.4,  0.7, 0.9,  0.5, 1.3,  0.6, 1.5,
+              0.5, 1.5,  0.4, 1.2,  0.6, 0.5,  0, 0.15];
+   Geniş ağız (1.0), daralan gövde, üstte kulplu tepe; iç yüzey aşağı iner.
+
+r) Sürahi (kulpsuz), smooth = true
+   profile = [0, 0,  0.7, 0,  1.1, 0.9,  0.9, 1.6,  0.5, 1.9,  0.45, 2.2,
+              0.55, 2.3,  0.45, 2.3,  0.35, 1.9,  0.8, 1.5,  0.6, 0.1,  0, 0.1];
+   Geniş karın, daralan boyun, hafif açılan ağız.
+
+s) Şamdan (mumluk), smooth = false
+   profile = [0, 0,  0.8, 0,  0.8, 0.15,  0.2, 0.25,  0.15, 0.9,  0.5, 1.0,
+              0.55, 1.1,  0.4, 1.15,  0.3, 1.1,  0, 1.1];
+   Geniş ayak, ince gövde, üstte mum yuvası (0.5 -> 0.4 iç oyuk).
+
+t) Bilezik / yüzük (kalın halka), smooth = false
+   profile = [0.7, 0,  1.0, 0,  1.0, 0.5,  0.7, 0.5,  0.7, 0];
+   İç delik yarıçapı 0.7, dış 1.0, kalınlık 0.3, yükseklik 0.5.
+
+u) Kova (kulpsuz), smooth = false
+   profile = [0, 0,  0.7, 0,  0.9, 1.2,  0.85, 1.25,  0.65, 0.1,  0, 0.1];
+   Tabanda dar (0.7), ağızda geniş (0.9), iç yüzey aşağı iner.
+
+v) Petek / bal mumu kavanozu, smooth = true
+   profile = [0, 0,  0.6, 0,  0.65, 0.8,  0.6, 1.0,  0.62, 1.05,  0.55, 1.05,
+              0.55, 0.9,  0.58, 0.8,  0.5, 0.1,  0, 0.1];
+   Silindirik gövde, hafif bombe, kalın ağız kenarı.
+
+w) Huni, smooth = false
+   profile = [0, 0,  0.15, 0,  1.2, 1.5,  1.15, 1.55,  0.1, 0.1,  0, 0.1];
+   Dar alt boru (0.15), geniş üst ağız (1.2), iç yüzey aşağı iner.
+
+
+5) İPUÇLARI
+-----------
+  * Önce smooth = false ile çizip şekli kontrol et, sonra smooth = true yap.
+  * Cam bardak için duvar kalınlığı 0.03-0.05 olsun; çok ince olursa iç ve dış
+    yüzey birbirine karışır.
+  * Bir yüzeyi düz (dairesel) yapmak için aynı y'de iki nokta koy:
+    [..., 0.5, 2.5,  0.4, 2.5, ...] -> düz üst kenar.
+  * Cisim nesne uzayında y=0'dan başlar. Zemine oturtmak için zemin y'sine
+    translate(0, zeminY, 0) ver.
+  * CSG: Revolution DifferenceCSG içinde "kesici" olarak da kullanılabilir
+    (örnek: bir küreden koniyle oyuk açmak).
+  * OBJ çıktı (toObjString) 48 dilimli bir lathe ağı üretir.

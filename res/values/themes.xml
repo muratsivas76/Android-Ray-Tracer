@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/values; App theme for Ray Tracer Android application -->
+<resources>
+    <style name="Theme.RayTracer" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#6A1B9A</item>
+        <item name="android:colorPrimaryDark">#4A148C</item>
+        <item name="android:colorAccent">#FF9800</item>
+        <item name="android:windowBackground">@color/bg_main</item>
+        <item name="android:statusBarColor">#F5F5F7</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+</resources>

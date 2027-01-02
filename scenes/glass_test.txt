@@ -1,0 +1,149 @@
+# =============
+# glass_test.txt
+# =============
+# Ideal test scene for the Glass material: a clear glass ball on a red and white
+# checkerboard under a blue sky. Low camera, horizon at the equator of the ball.
+
+# Camera Settings
+Camera mainCamera {
+    position = P(0.0, -0.38, 8.45);
+    lookAt = P(0.0, 0.0, 0.0);
+    upVector = V(0.00, 1.00, 0.00);
+    fov = 40.0;
+    orthographic = false;
+    maxRecursionDepth = 3; // Max depth is 4, Glass needs at least 3
+    extraDepth = 0; // -4 to 4, added to maxRecursionDepth
+    ssGridCount = 2; // Max sampling is 2
+    extraSampling = 0; // -2 to 2, added to ssGridCount
+    renderThreads = 4; // Max 8, use with care!
+    firstAnimationPoint = P(0.00, 0.00, 0.00);
+    secondAnimationPoint = P(0.00, 0.00, 0.00);
+    reflective = true;
+    refractive = true;
+    shadowsEnabled = true;
+    selfShadowsEnabled = false;
+    useBackgroundColor = true;
+}
+
+# Renderer Settings
+Renderer Settings {
+    width = 640; // Max width is 640
+    height = 360; // Max height is 512
+    backgroundColor = 0xFF87CEEB;
+}
+
+# Lighting
+MuratAmbientLight ambient {
+    name = ambient;
+    color = 0xFFFFFFFF;
+    intensity = 1.0;
+    firstAnimationIntensity = 0.0;
+    secondAnimationIntensity = 0.0;
+    positionDelta = [0.0, 0.0, 0.0];
+    colorDelta = [0, 0, 0, 0];
+}
+
+MuratPointLight point {
+    name = point;
+    position = P(-8.000, 7.000, 2.000);
+    color = 0xFFFFFFFF;
+    intensity = 1.0;
+    firstAnimationIntensity = 0.0;
+    secondAnimationIntensity = 0.0;
+    positionDelta = [0.0, 0.0, 0.0];
+    colorDelta = [0, 0, 0, 0];
+    constantAttenuation = 1.0;
+    linearAttenuation = 0.0;
+    quadraticAttenuation = 0.0;
+}
+
+# Geometries/Shapes
+Plane plane {
+  name = plane;
+  pointOnPlane = P(0.00, 0.00, 0.00);
+  normal = V(0.00, 1.00, 0.00);
+  transform = translate(0.000, -2.000, 0.000) * rotate(0.000, -0.000, 0.000) * scale(1.000, 1.000, 1.000);
+
+  firstAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+  secondAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+  otherAnimationInfo = ve0fr, ve0fr; //veofr -> visibility, shadowEnable, shadowOnly, reflectivity, refractivity
+
+  shadowColor = 0xFF000000;
+  shadowBias = 0.001;
+  isVisibleSpecial = true;
+  isVisible = true;
+  isShadowEnable = false;
+  isShadowOnly = false;
+  isReflective = true;
+  isRefractive = true;
+  material = CheckerboardMaterial checker {
+    color1 = 0xFFE6E0DA;
+    color2 = 0xFFC8645F;
+    size = 0.7;
+    ambientCoeff = 0.55;
+    diffuseCoeff = 0.25;
+    specularCoeff = 0.0;
+    shininess = 32.0;
+    specularColor = 0xFFFFFFFF;
+    reflectivity = 0.0;
+    ior = 1.0;
+    transparency = 0.0;
+    filterWidth = 0.1;
+    solid = false;
+    useSpecular = false;
+  };
+}
+
+Sphere sphere {
+    name = sphere;
+    radius = 2.0;
+    shadowColor = 0x40808080; // only used when causticStrength = 0 (plain shadow)
+    shadowBias = 0.001;
+    transform = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    firstAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    secondAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    otherAnimationInfo = ve0fr, veofr, 0e0fr;
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowOnly = false;
+    isShadowEnable = true;
+    isReflective = true;
+    isRefractive = true;
+    material = Glass glass {
+        glassColor = 0xFFE8F6EF;
+        specularColor = 0xFFFFFFFF;
+        ior = 1.52;
+        transparency = 1.0;
+        absorptionDistance = 2.0;
+        shininess = 600.0;
+        specularStrength = 1.0;
+        upperHemisphereColor = false;
+        trappedLightLevel = 0.4;
+        magnify = 0.8;
+        barrel = 0.2;
+        lowerMagnify = 1.0;
+        bowlCurve = 0.09;
+        edgeSqueeze = 1.6;
+        ghostIor = 1.7;
+        ghostAmount = 0.38;
+        hazeStrength = 0.85;
+        hazeColor = 0x00000000; //alpha 0 = automatic, from the background color
+        skyVeil = 0.1;
+        nearFadeStart = 0.02;
+        nearFadeEnd = 0.055;
+        reflectionIor = 1.5;
+        rimStrength = 1.0;
+        rimDarkness = 0.45;
+        rimGlint = 1.0;
+        glintStar = 1.0;
+        clarity = 0.65; // 0 = earlier milky look, 1 = crystal clear upper half
+        edgeSmoothing = 1.0; // 0 = off, extra rays near the rim and the horizon against moire
+        causticStrength = 1.0; // 0 = off, shadow made by shadowColor like before
+        causticSize = 0.35; // radius of the bright spot in the shadow, in ball radii
+        shadowDarkness = 0.45; // darkness of the shadow ring and of the contact shadow
+    };
+}
+
+# Overlays
+
+-END-

@@ -1,0 +1,62 @@
+# 20 test prompts. Copy ONE prompt (a "Prompt:" line) into the editor and press Generate twice.
+# 20 deneme promptu. Birini (bir "Prompt:" satırını) editöre yapıştırıp iki kez Generate'e basın.
+
+# 1
+Prompt: gold sphere on wooden floor
+
+# 2
+Prompt: altın küre ahşap zeminin üstünde, yanında küçük kırmızı küp, gün batımı
+
+# 3
+Prompt: two big blue spheres close together on a white marble floor
+
+# 4
+Prompt: iki yakın cini küre, turkuaz çini zemin
+
+# 5
+Prompt: tea glass on a silver plate, night
+
+# 6
+Prompt: çay bardağı, gümüş tabak, ahşap zemin, gündüz
+
+# 7
+Prompt: big green cone behind a huge glass cylinder at night
+
+# 8
+Prompt: nazar küre, mavi çini zeminde, yanında altın halka
+
+# 9
+Prompt: red torus knot and a diamond gem on a black white checkerboard floor
+
+# 10
+Prompt: three small red spheres far apart on black ice floor, studio
+
+# 11
+Prompt: vase left of a bowl, copper candle, desert
+
+# 12
+Prompt: büyük mermer vazo, yanında küçük altın kadeh, stüdyo
+
+# 13
+Prompt: gold pawn on a black red checkerboard floor, sunset
+
+# 14
+Prompt: minare, mermer zemin, şafak
+
+# 15
+Prompt: egg on top of a bronze cylinder, cloudy
+
+# 16
+Prompt: blue amber sphere, green stained glass cube, snowy night
+
+# 17
+Prompt: kırmızı kürenin üstünde küçük sarı koni, yanında yeşil küp, zemin dama
+
+# 18
+Prompt: dört minik altın küre birbirine yakın, siyah kırmızı dama zemin
+
+# 19
+Prompt: very big red sphere, near small blue cube, far green cone, high
+
+# 20
+Prompt: bottle and jug and jar on a wooden floor, candlelight

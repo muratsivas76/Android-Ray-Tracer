@@ -1,0 +1,190 @@
+# =============
+# iki_kure.txt
+# =============
+
+# Camera Settings
+Camera mainCamera {
+    position = P(0.00, 2.13, 5.38);
+    lookAt = P(0.00, 0.76, 0.00);
+    upVector = V(0.00, 1.00, 0.00);
+    fov = 57.82;
+    orthographic = false;
+    maxRecursionDepth = 4; // Max depth is 4
+    ssGridCount = 1; // Max sampling is 2
+    extraDepth = 0;
+    extraSampling = 0;
+    renderThreads = 1;
+    firstAnimationPoint = P(0.00, 0.00, 0.00);
+    secondAnimationPoint = P(0.00, 0.00, 0.00);
+    reflective = true;
+    refractive = true;
+    shadowsEnabled = true;
+    selfShadowsEnabled = false;
+    useBackgroundColor = false;
+}
+
+# Renderer Settings
+Renderer Settings {
+    width = 512; // Max width is 640
+    height = 512; // Max height is 480
+    backgroundColor = 0xFF9DBBDD;
+}
+
+# Lighting
+MuratAmbientLight ambient {
+    name = ambient;
+    color = 0xFFFFFFFF;
+    intensity = 0.80;
+    firstAnimationIntensity = 0.0;
+    secondAnimationIntensity = 0.0;
+    positionDelta = [0.0, 0.0, 0.0];
+    colorDelta = [0, 0, 0, 0];
+}
+
+MuratPointLight point {
+    name = point;
+    position = P(-1.000, 6.000, 5.000);
+    color = 0xFFFFFFFF;
+    intensity = 0.8;
+    firstAnimationIntensity = 0.0;
+    secondAnimationIntensity = 0.0;
+    positionDelta = [0.0, 0.0, 0.0];
+    colorDelta = [0, 0, 0, 0];
+    constantAttenuation = 1.0;
+    linearAttenuation = 0.1;
+    quadraticAttenuation = 0.01;
+}
+
+# Geometries/Shapes
+Plane plane {
+    name = plane;
+    pointOnPlane = P(0.00, 0.00, 0.00);
+    normal = V(0.00, 1.00, 0.00);
+    isVisible = true;
+    isShadowEnable = false;
+    isShadowOnly = false;
+isVisible = true;
+    isShadowEnable = true;
+
+isVisibleSpecial = true;
+isReflective = true;
+isRefractive = true;
+transform = translate(0, -2.50, 0) * rotate(0,0,0) * scale(1,1,1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    otherAnimationInfo = ;
+    shadowColor = 0xFFFFFFFF;
+    shadowBias = 0.0;
+material = CheckerboardMaterial floor {
+        color1 = 0xFFFFFFFF;
+        color2 = 0xFF3A5078;
+        size = 0.6;
+        ambientCoeff = 0.4;
+        diffuseCoeff = 0.7;
+        specularCoeff = 0.2;
+        shininess = 32.0;
+        specularColor = 0xFFFFFFFF;
+        reflectivity = 0.0;
+        ior = 1.0;
+        transparency = 0.0;
+    };
+}
+
+Sphere left {
+    name = left;
+    radius = 1.4;
+transform = translate(-1.52, 1.0, 0) * rotate(0,0,0) * scale(1,1,1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    otherAnimationInfo = ;
+    shadowColor = 0xFFFFFFFF;
+    shadowBias = 0.0;
+    isVisible = true;
+    isShadowEnable = false;
+    isShadowOnly = false;
+    isShadowEnable = true;
+isVisibleSpecial = true;
+isReflective = true;
+isRefractive = true;
+    material = PureDielectricText glass1 {
+        glassColor = 0xFFE8F2F2;
+        specularColor = 0xFFFFFFFF;
+        ior = 1.52;
+        transparency = 0.98;
+        absorptionDistance = 2.0;
+        shininess = 500.0;
+        specularStrength = 2.0;
+        trappedLightLevel = 0.45;
+        text = MURAT;
+        fontName = sans;
+        fontStyle = 1;
+        textSize = 0.45;
+        foregroundColor = 0xFFFFD200;
+        backgroundColor = 0x00000000;
+        useGradient = false;
+        gradientColor = 0xFFFFD700;
+        gradientAngle = 0.0;
+        outlineColor = 0xFF000000;
+        outlineWidth = 0.02;
+        lineSpacing = 1.0;
+        align = 1;
+        offsetX = 0.0;
+        offsetY = -0.12;
+        isReflectedText = false;
+        billboardWidth = 1.0;
+        billboardHeight = 1.0;
+        overlayAmbient = 0.8;
+    };
+}
+
+Sphere right {
+    name = right;
+    radius = 1.4;
+    
+transform = translate(1.52, 1.0, 0) * rotate(0,0,0) * scale(1,1,1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    otherAnimationInfo = ;
+    shadowColor = 0xFFFFFFFF;
+    shadowBias = 0.0;
+
+    isShadowEnable = true;
+    isShadowOnly = false;
+isVisible = true;
+isVisibleSpecial = true;
+isReflective = true;
+isRefractive = true;
+    material = PureDielectricText glass2 {
+        glassColor = 0xFF80E0B0;
+        specularColor = 0xFFFFFFFF;
+        ior = 1.52;
+        transparency = 0.9;
+        absorptionDistance = 2.0;
+        shininess = 500.0;
+        specularStrength = 2.0;
+        trappedLightLevel = 0.45;
+        text = TÜRKİYE;
+        fontName = arial;
+        fontStyle = 1;
+        textSize = 0.45;
+        foregroundColor = 0xFFFFFFFF;
+        backgroundColor = 0x00000000;
+        useGradient = false;
+        gradientColor = 0xFFFFD700;
+        gradientAngle = 0.0;
+        outlineColor = 0xFF000000;
+        outlineWidth = 0.02;
+        lineSpacing = 1.0;
+        align = 1;
+        offsetX = 0.0;
+        offsetY = -0.12;
+        isReflectedText = false;
+        billboardWidth = 1.0;
+        billboardHeight = 1.0;
+        overlayAmbient = 0.8;
+    };
+}
+
+# Overlays
+
+-END-

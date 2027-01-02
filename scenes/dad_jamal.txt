@@ -1,0 +1,147 @@
+# =============
+# dad_jamal.txt
+# =============
+
+# Camera Settings
+Camera mainCamera {
+    position = P(0.00, 1.00, 5.00);
+    lookAt = P(0.00, 0.00, -5.00);
+    upVector = V(0.00, 1.00, 0.00);
+    fov = 75.18;
+    orthographic = false;
+    maxRecursionDepth = 3; // Max depth is 4
+    ssGridCount = 1; // Max sampling is 2
+    extraDepth = 0;
+    extraSampling = 0;
+    renderThreads = 1;
+    firstAnimationPoint = P(0.00, 0.00, 0.00);
+    secondAnimationPoint = P(0.00, 0.00, 0.00);
+    reflective = true;
+    refractive = true;
+    shadowsEnabled = true;
+    selfShadowsEnabled = false;
+    useBackgroundColor = false;
+}
+
+# Renderer Settings
+Renderer Settings {
+    width = 512; // Max width is 640
+    height = 512; // Max height is 480
+    backgroundColor = 0xFF0000FF;
+}
+
+# Lighting
+MuratAmbientLight ambient {
+    name = ambient;
+    color = 0xFFFFFFFF;
+    intensity = 1.0;
+    firstAnimationIntensity = 0.0;
+    secondAnimationIntensity = 0.0;
+    positionDelta = [0.0, 0.0, 0.0];
+    colorDelta = [0, 0, 0, 0];
+}
+
+MuratPointLight point {
+    name = point;
+    position = P(2.000, 5.000, 2.000);
+    color = 0xFFFFFFFF;
+    intensity = 1.0;
+    firstAnimationIntensity = 0.0;
+    secondAnimationIntensity = 0.0;
+    positionDelta = [0.0, 0.0, 0.0];
+    colorDelta = [0, 0, 0, 0];
+    constantAttenuation = 1.0;
+    linearAttenuation = 0.1;
+    quadraticAttenuation = 0.01;
+}
+
+# Geometries/Shapes
+Plane plane {
+  name = plane;
+  pointOnPlane = P(0.00, 0.00, 0.00);
+  normal = V(0.00, 1.00, 0.00);
+  transform = translate(0.000, -2.000, 0.000) * rotate(0.000, -0.000, 0.000) * scale(1.000, 1.000, 1.000);
+  firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+  secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+  otherAnimationInfo = ;
+  shadowColor = 0xFF000000;
+  shadowBias = 0.001;
+  isVisibleSpecial = true;
+  isVisible = true;
+  isShadowEnable = false;
+  isShadowOnly = false;
+  isReflective = true;
+  isRefractive = true;
+  material = CheckerboardMaterial checker {
+    color1 = 0xFFFFFFFF;
+    color2 = 0xFF0000ff;
+    size = 0.75;
+    ambientCoeff = 0.4;
+    diffuseCoeff = 0.7;
+    specularCoeff = 0.2;
+    shininess = 32.0;
+    specularColor = 0xFFFFFFFF;
+    reflectivity = 0.0;
+    ior = 1.0;
+    transparency = 0.0;
+    filterWidth = 0.1;
+  };
+}
+
+Sphere sphere {
+    name = sphere;
+    radius = 2;
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+    transform = translate(0, 0.5, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    firstAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    secondAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    otherAnimationInfo = ve0fr;
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowOnly = false;
+    isShadowEnable = true;
+    isReflective = true;
+    isRefractive = true;
+    material = PureDielectricText pdt {
+        glassColor = 0x00ddeeff;
+        imagePath = "[u+1f42a]";
+        imageSize = 0.0;
+        specularColor = 0xFFFFFFFF;
+        ior = 1.52;
+        transparency = 0.55;
+        absorptionDistance = 1.0;
+        shininess = 500.0;
+        specularStrength = 2.0;
+        trappedLightLevel = 0.45;
+        text = ar:::D;
+        fontName = arabic;
+        fontStyle = 1;
+        textSize = 1.7;
+        foregroundColor = 0xFFFFffff;
+        backgroundColor = 0x00000000;
+        useGradient = false;
+        gradientColor = 0xFFFF4500;
+        gradientAngle = 90.0;
+        outlineColor = 0xFF00dd00;
+        outlineWidth = 0.003;
+        lineSpacing = 1.0;
+        align = 1;
+        offsetX = -0.1;
+        offsetY = -0.55;
+        imageOffsetX = 0.0;
+        imageOffsetY = 0.45;
+        imageWidth = 0.0;
+        imageHeight = 0.0;
+        isReflectedText = false;
+        billboardWidth = 1.0;
+        billboardHeight = 1.0;
+        overlayAmbient = 0.8;
+    };
+}
+
+# Overlays
+
+-END-

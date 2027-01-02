@@ -1,0 +1,26 @@
+# =====================================================================
+# prompt_user.txt
+# YOUR OWN words for the "Prompt:" language. This file is never
+# overwritten by the app. It is read after prompt_lexicon.txt, so a
+# line here wins over the same word there.
+# Prompt: dilinin kullaniciya ait kelimeleri. Uygulama bu dosyaya asla dokunmaz.
+# prompt_lexicon.txt'den sonra okunur; ayni kelime ikisinde de varsa
+# buradaki gecerli olur.
+#
+# Format: KIND | spec | word, word, ...   (see prompt_lexicon.txt)
+# Remove the leading # of an example line to use it.
+# Ornek satirin basindaki # isaretini silerseniz calisir.
+# =====================================================================
+
+# A new word for an existing shape or material / var olan bir sekle ya da malzemeye yeni kelime:
+# SHAPE | Sphere; origin=center; hw=1; h=2; set=radius:{hw} | orb, bubble, yuvarlak
+# MAT | Metallic; color=albedo,emissionColor; value=0xFFB87333 | rose gold, pembe altın
+
+# A new color / yeni renk:
+# COLOR | 0xFF7FFFD4 | aquamarine, akuamarin
+
+# A new place / yeni ortam:
+# ENV | foggy; bg=0xFFB0B8BC; ambColor=0xFFE0E4E6; ambI=0.8; ptColor=0xFFFFFFFF; ptI=0.5 | foggy, sisli
+
+# Forget a default word / varsayilan bir kelimeyi unut:
+# REMOVE | | top

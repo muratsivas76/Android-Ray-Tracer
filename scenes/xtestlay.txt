@@ -1,0 +1,205 @@
+# =============
+# new_scene.txt
+# =============
+
+# Camera Settings
+Camera mainCamera {
+    position = P(0.00, 1.00, 5.00);
+    lookAt = P(0.00, 0.00, -5.00);
+    upVector = V(0.00, 1.00, 0.00);
+    fov = 75.18;
+    orthographic = false;
+    maxRecursionDepth = 1;
+    ssGridCount = 1;
+    extraDepth = 0;
+    extraSampling = 0;
+    renderThreads = 1;
+    firstAnimationPoint = P(0.00, 0.00, 0.00);
+    secondAnimationPoint = P(0.00, 0.00, 0.00);
+    reflective = true;
+    refractive = true;
+    shadowsEnabled = true;
+    selfShadowsEnabled = false;
+    useBackgroundColor = false;
+}
+
+# Renderer Settings
+Renderer Settings {
+    width = 512;
+    height = 512;
+    backgroundColor = 0xFF0000FF;
+}
+
+# Lighting
+MuratAmbientLight ambient {
+    name = ambient;
+    color = 0xFFFFFFFF;
+    intensity = 1.0;
+    firstAnimationIntensity = 0.0;
+    secondAnimationIntensity = 0.0;
+    positionDelta = [0.0, 0.0, 0.0];
+    colorDelta = [0, 0, 0, 0];
+}
+
+MuratPointLight point {
+    name = point;
+    position = P(2.000, 5.000, 2.000);
+    color = 0xFFFFFFFF;
+    intensity = 1.0;
+    firstAnimationIntensity = 0.0;
+    secondAnimationIntensity = 0.0;
+    positionDelta = [0.0, 0.0, 0.0];
+    colorDelta = [0, 0, 0, 0];
+    constantAttenuation = 1.0;
+    linearAttenuation = 0.1;
+    quadraticAttenuation = 0.01;
+}
+
+# Geometries/Shapes
+Plane plane {
+  name = plane;
+  pointOnPlane = P(0.00, 0.00, 0.00);
+  normal = V(0.00, 1.00, 0.00);
+  transform = translate(0.000, -2.000, 0.000) * rotate(0.000, -0.000, 0.000) * scale(1.000, 1.000, 1.000);
+  firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+  secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+  otherAnimationInfo = ;
+  shadowColor = 0xFF000000;
+  shadowBias = 0.001;
+  isVisibleSpecial = true;
+  isVisible = true;
+  isShadowEnable = false;
+  isShadowOnly = false;
+  isReflective = true;
+  isRefractive = true;
+  material = VikingMetalMaterial vikingMetal {
+      baseColor = 0xFFC0C0C0;
+      rustColor = 0xFF8B4513;
+      rustDensity = 0.3;
+      patternScale = 1.0;
+      hammerScale = 1.0;
+      bumpStrength = 1.0;
+      polish = 1.0;
+  };
+}
+
+UnionCSG unionCSG {
+    name = unionCSG;
+    left = IntersectionCSG intersectionCSG {
+        name = intersectionCSG;
+        left = Sphere sphere {
+            name = sphere;
+            radius = 2.0;
+            transform = translate(-1.000, 0.000, 0.000) * rotate(0.000, 0.000, 0.000) * scale(1.000, 1.000, 1.000);
+            firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+            secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+            otherAnimationInfo = ;
+            shadowColor = 0xFFFFFFFF;
+            shadowBias = 0.0;
+            isVisibleSpecial = false;
+            isVisible = false;
+            isShadowEnable = false;
+            isShadowOnly = false;
+            isReflective = false;
+            isRefractive = false;
+            material = AfricanKenteMaterial africanKentematerial {
+                stripeColors = [0xFFFF1A1A, 0xFFF2E633, 0xFF1A9933, 0xFF000000];
+                scale = 8.0;
+                phase = 0;
+                ior = 1.0;
+            };
+        };
+                radius = 2.0;
+        right = Sphere sphere2 {
+            name = sphere2;
+            radius = 2.0;
+            transform = translate(1.000, 0.000, 0.000) * rotate(0.000, 0.000, 0.000) * scale(1.000, 1.000, 1.000);
+            material = BrunostCheeseMaterial brunostCheesematerial {
+                cheeseColor = 0xFFD2691E;
+                caramelColor = 0xFFFFA500;
+                caramelAmount = 0.5;
+            };
+        };
+
+        transform = translate(0, -0.5, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+                firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+                secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+                otherAnimationInfo = ;
+
+        shadowColor = 0xFF000000;
+        shadowBias = 0.001;
+        isVisibleSpecial = true;
+        isVisible = true;
+        isShadowEnable = true;
+        isShadowOnly = false;
+        isReflective = true;
+        isRefractive = true;
+                material = BrunostCheeseMaterial brunost {
+                    cheeseColor = 0xFFD2691E;
+                    caramelColor = 0xFFFFA500;
+                    caramelAmount = 0.5;
+                };
+    };
+    right = Cylinder cylinder {
+        name = cylinder;
+        radius = 1.0;
+        height = 3.0;
+        transform = translate(0.000, 0.00, 0.000) * rotate(0.000, 0.000, 0.000) * scale(1.000, 1.000, 1.000);
+        material = PixelArtMaterial pixelArt {
+            palette = [0xFF000000, 0xFFFFFFFF, 0xFFFF0000, 0xFF00FF00, 0xFF0000FF];
+            pixelSize = 0.05;
+            ambient = 0.1;
+            diffuse = 0.7;
+            specular = 0.2;
+            shininess = 10.0;
+            reflectivity = 0.0;
+            ior = 1.0;
+            transparency = 0.0;
+        };
+    };
+
+    transform = translate(0, 0, 0) * rotate(0, 0, 44) * scale(1, 1, 1);
+            firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);///
+            secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);///
+    firstAnimMatrix = translate(0.000, 0.000, 0.000) * rotate(0.000, 0.000, 0.000) * scale(1.000, 1.000, 1.000);
+    secondAnimMatrix = translate(0.000, 0.000, 0.000) * rotate(0.000, 0.000, 0.000) * scale(1.000, 1.000, 1.000);
+    otherAnimationInfo = ve0fr,ve0fr;
+
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowEnable = true;
+    isShadowOnly = false;
+    isReflective = true;
+    isRefractive = true;
+};
+
+# Overlays
+
+OverlayImage overlayImage {
+    file = "[u+1f95b]";
+    width = 0.25;
+    alpha = 1.0;
+    anchor = BOTTOM_LEFT;
+    marginX = 0.02;
+    marginY = 0.02;
+    rotate = 22.0;
+    flipX = true;
+    flipY = true;
+}
+
+OverlayText overlayText {
+    text = "[u+2764] ar:::slam [u+1f1f9][u+1f1f7] lt:::hey [u+1f95b]";
+    fontFace = sans-serif;
+    fontStyle = NORMAL;
+    size = 0.14;
+    color = 0xFFFFFFFF;
+    anchor = TOP_RIGHT;
+    marginX = 0.02;
+    marginY = 0.02;
+    alpha = 1.0;
+    rotate = 0.0;
+}
+
+-END-

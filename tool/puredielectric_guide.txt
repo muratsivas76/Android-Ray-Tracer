@@ -1,0 +1,299 @@
+PureDielectric Materials - Guide (elenaRT)
+==========================================
+
+PureDielectric       : physically based clear or tinted glass.
+PureDielectricText   : the same glass with painted text, emoji and an image.
+
+
+1. CAMERA AND RENDERER
+----------------------
+maxRecursionDepth   At least 2, otherwise you cannot see through a sphere.
+                    2 = one glass object, straight through.
+                    3 = adds some internal reflections.
+                    4 = best (the maximum), use it for two or more glass objects.
+ssGridCount         1 for quick tests, 2 for the final image (about 4x slower).
+reflective          true
+refractive          true
+useBackgroundColor  true is recommended. When false, rays that reach the depth
+                    limit come back black.
+backgroundColor     A light color works best (example: 0xFF9DBBDD). A dark,
+                    saturated color makes the glass look like paint.
+
+
+2. GLASS PARAMETERS
+-------------------
+glassColor          Color of white light after travelling absorptionDistance
+                    inside the glass. 0xFFFFFFFF = perfectly clear.
+                    The alpha byte scales the tint strength (00 = no tint).
+absorptionDistance  Smaller = darker, stronger tint. 2.0 is good for radius 1.
+ior                 1.0 = no bending, 1.33 = water, 1.52 = glass, 2.42 = diamond.
+                    Reflectivity is computed from ior (Fresnel).
+transparency        Use 0.9 - 1.0. It is applied on entry AND on exit,
+                    so 0.55 lets only about 30% through.
+specularColor       Highlight color. Its alpha byte scales the strength.
+shininess           Higher = smaller, sharper highlight (400 - 600).
+specularStrength    Brightness of the highlight (1.0 - 2.0).
+
+
+3. TEXT AND IMAGE (PureDielectricText)
+--------------------------------------
+text                The text to paint. An image can be used together with it;
+                    the text is drawn on top.
+fontName, fontStyle, textSize
+foregroundColor     Text color.
+backgroundColor     Keep 0x00000000. A non zero alpha paints the whole surface.
+outlineColor, outlineWidth
+offsetX, offsetY    Moves the text. Negative offsetY moves it down.
+isReflectedText     false = the text does not show on the back of the sphere.
+overlayAmbient      1.0 = overlay ignores the lights, 0.0 = fully lit by them.
+imagePath           File path or emoji code, example: "[u+1f42a]".
+imageSize           Image height in object units, 0 = automatic.
+imageOffsetX/Y      Moves the image (positive = right / up).
+imageWidth/Height   Size in object units. Both set = stretched to fit them,
+                    one set = the other keeps the aspect ratio, 0 = automatic.
+                    NOTE: needs the new PureDielectricTextMaterial.java and
+                    the two matching parser lines. Older builds do not have it.
+
+
+4. MAKING GLASS LOOK LIKE GLASS
+-------------------------------
+- Give it something to show: objects behind it and a high contrast floor.
+- Leave a gap between the glass and the floor, and look slightly from above.
+- Set isShadowEnable = false on glass, otherwise its shadow is solid, as if
+  the object were opaque.
+- Keep lights moderate (about 0.8) to avoid washed out colors.
+- Write each parameter only once inside a block (especially transform and
+  isShadowEnable).
+- Straight floor lines look curved inside a sphere, and the view through a
+  solid sphere is upside down. This is normal.
+
+
+5. ENGINE NOTE
+--------------
+In the older engine, a ray that leaves PureDielectric glass and hits nothing
+returns glassColor. With a light sky and a light tint this looks fine. With a
+dark sky or a strongly colored glass it shows as a flat veil. The updated
+MuratRayTracer.java returns the background color there instead.
+
+
+6. COMPLETE EXAMPLE SCENE (two glass spheres)
+---------------------------------------------
+Save the lines below as iki_kure.txt.
+
+# =============
+# iki_kure.txt
+# =============
+
+# Camera Settings
+Camera mainCamera {
+    position = P(0.00, 2.13, 5.38);
+    lookAt = P(0.00, 0.76, 0.00);
+    upVector = V(0.00, 1.00, 0.00);
+    fov = 45.0;
+    orthographic = false;
+    maxRecursionDepth = 4; // Max depth is 4
+    ssGridCount = 1; // Max sampling is 2
+    firstAnimationPoint = P(0.00, 0.00, 0.00);
+    secondAnimationPoint = P(0.00, 0.00, 0.00);
+    reflective = true;
+    refractive = true;
+    shadowsEnabled = true;
+    selfShadowsEnabled = false;
+    useBackgroundColor = true;
+}
+
+# Renderer Settings
+Renderer Settings {
+    width = 640; // Max width is 640
+    height = 480; // Max height is 480
+    backgroundColor = 0xFF9DBBDD;
+}
+
+# Lighting
+MuratAmbientLight ambient {
+    name = ambient;
+    color = 0xFFFFFFFF;
+    intensity = 0.80;
+    firstAnimationIntensity = 0.0;
+    secondAnimationIntensity = 0.0;
+    positionDelta = [0.0, 0.0, 0.0];
+    colorDelta = [0, 0, 0, 0];
+}
+
+MuratPointLight point {
+    name = point;
+    position = P(-1.000, 6.000, 5.000);
+    color = 0xFFFFFFFF;
+    intensity = 0.8;
+    firstAnimationIntensity = 0.0;
+    secondAnimationIntensity = 0.0;
+    positionDelta = [0.0, 0.0, 0.0];
+    colorDelta = [0, 0, 0, 0];
+    constantAttenuation = 1.0;
+    linearAttenuation = 0.1;
+    quadraticAttenuation = 0.01;
+}
+
+# Geometries/Shapes
+Plane plane {
+    name = plane;
+    pointOnPlane = P(0.00, 0.00, 0.00);
+    normal = V(0.00, 1.00, 0.00);
+    isVisible = true;
+    isShadowEnable = false;
+    isVisibleSpecial = true;
+    isReflective = true;
+    isRefractive = true;
+    transform = translate(0, -2.50, 0) * rotate(0,0,0) * scale(1,1,1);
+    material = CheckerboardMaterial floor {
+        color1 = 0xFFFFFFFF;
+        color2 = 0xFF3A5078;
+        size = 0.6;
+        ambientCoeff = 0.4;
+        diffuseCoeff = 0.7;
+        specularCoeff = 0.2;
+        shininess = 32.0;
+        specularColor = 0xFFFFFFFF;
+        reflectivity = 0.0;
+        ior = 1.0;
+        transparency = 0.0;
+    };
+}
+
+Sphere left {
+    name = left;
+    radius = 1.0;
+    transform = translate(-1.10, 1.0, 0) * rotate(0,0,0) * scale(1,1,1);
+    isVisible = true;
+    isShadowEnable = false;
+    isVisibleSpecial = true;
+    isReflective = true;
+    isRefractive = true;
+    material = PureDielectricText glass1 {
+        glassColor = 0xFFE8F2F2;
+        specularColor = 0xFFFFFFFF;
+        ior = 1.52;
+        transparency = 0.98;
+        absorptionDistance = 2.0;
+        shininess = 500.0;
+        specularStrength = 2.0;
+        text = MURAT;
+        fontName = sans;
+        fontStyle = 1;
+        textSize = 0.45;
+        foregroundColor = 0xFFFFD200;
+        backgroundColor = 0x00000000;
+        useGradient = false;
+        outlineColor = 0xFF000000;
+        outlineWidth = 0.02;
+        align = 1;
+        offsetX = 0.0;
+        offsetY = -0.12;
+        isReflectedText = false;
+        overlayAmbient = 0.8;
+    };
+}
+
+Sphere right {
+    name = right;
+    radius = 1.0;
+    transform = translate(1.1, 1.0, 0) * rotate(0,0,0) * scale(1,1,1);
+    isShadowEnable = false;
+    isVisible = true;
+    isVisibleSpecial = true;
+    isReflective = true;
+    isRefractive = true;
+    material = PureDielectricText glass2 {
+        glassColor = 0xFF80E0B0;
+        specularColor = 0xFFFFFFFF;
+        ior = 1.52;
+        transparency = 0.9;
+        absorptionDistance = 2.0;
+        shininess = 500.0;
+        specularStrength = 2.0;
+        text = TÜRKİYE;
+        fontName = arial;
+        fontStyle = 1;
+        textSize = 0.45;
+        foregroundColor = 0xFFFFFFFF;
+        backgroundColor = 0x00000000;
+        useGradient = false;
+        outlineColor = 0xFF000000;
+        outlineWidth = 0.02;
+        align = 1;
+        offsetX = 0.0;
+        offsetY = -0.12;
+        isReflectedText = false;
+        overlayAmbient = 0.8;
+    };
+}
+
+Sphere yellow {
+    name = yellow;
+    radius = 0.6;
+    transform = translate(0, 0.60, -3.2) * rotate(0,0,0) * scale(1,1,1);
+    isVisible = true;
+    isShadowEnable = true;
+    isVisibleSpecial = true;
+    isReflective = true;
+    isRefractive = true;
+    material = CheckerboardMaterial yellowm {
+        color1 = 0xFFFFC800;
+        color2 = 0xFFFFC800;
+        size = 1.0;
+        ambientCoeff = 0.4;
+        diffuseCoeff = 0.7;
+        specularCoeff = 0.2;
+        shininess = 32.0;
+        specularColor = 0xFFFFFFFF;
+        reflectivity = 0.0;
+        ior = 1.0;
+        transparency = 0.0;
+    };
+}
+
+Sphere red {
+    name = red;
+    radius = 0.48;
+    transform = translate(-2, -0.550, -2.2) * rotate(0,0,0) * scale(1,1,1);
+    isVisible = true;
+    isShadowEnable = true;
+    material = CheckerboardMaterial redm {
+        color1 = 0xFFE62D28;
+        color2 = 0xFFE62D28;
+        size = 1.0;
+        ambientCoeff = 0.4;
+        diffuseCoeff = 0.7;
+        specularCoeff = 0.2;
+        shininess = 32.0;
+        specularColor = 0xFFFFFFFF;
+        reflectivity = 0.0;
+        ior = 1.0;
+        transparency = 0.0;
+    };
+}
+
+Sphere blue {
+    name = blue;
+    radius = 0.48;
+    transform = translate(2, 0.550, -2.2) * rotate(0,0,0) * scale(1,1,1);
+    isVisible = true;
+    isShadowEnable = true;
+    material = CheckerboardMaterial bluem {
+        color1 = 0xFF1978BE;
+        color2 = 0xFF1978BE;
+        size = 1.0;
+        ambientCoeff = 0.4;
+        diffuseCoeff = 0.7;
+        specularCoeff = 0.2;
+        shininess = 32.0;
+        specularColor = 0xFFFFFFFF;
+        reflectivity = 0.0;
+        ior = 1.0;
+        transparency = 0.0;
+    };
+}
+
+# Overlays
+
+-END-

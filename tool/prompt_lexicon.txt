@@ -1,0 +1,593 @@
+# =====================================================================
+# prompt_lexicon.txt  (version 5)
+# Default word table of the "Prompt:" language.
+# "Prompt:" dilinin varsayilan kelime tablosu.
+# =====================================================================
+# THIS FILE IS REPLACED WHEN THE APP IS UPDATED. DO NOT EDIT IT.
+# Put your own words into prompt_user.txt (same folder); it is read
+# after this file, so your lines win and it is never overwritten.
+# Bu dosya uygulama guncellenince yeniden yazilir, DEGISTIRMEYIN.
+# Kendi kelimelerinizi prompt_user.txt dosyasina yazin; o dosya bu
+# dosyadan sonra okunur ve hicbir zaman ezilmez.
+#
+# HOW TO USE / NASIL KULLANILIR
+#   Type in the scene editor:   Prompt: gold sphere on wooden floor
+#   Then press Generate. The scene text appears in the editor (your
+#   prompt stays at the top as "# prompt:" lines). Press Generate
+#   again to render. No restart or compile is needed after editing the
+#   lexicon files: they are read every time you use Prompt:.
+#   Editore  Prompt: altin kure ahsap zeminde  yazip Generate'e basin.
+#   Sahne editore dolar. Tekrar Generate'e basinca render edilir.
+#   The prompt ends at the first empty line, "#" line or "{" line.
+#   Prompt, ilk bos satirda, "#" satirinda ya da "{" satirinda biter.
+#
+# LINE FORMAT / SATIR BICIMI
+#   KIND | spec | word, word, another phrase, ...
+#   - Lines starting with # are comments. A bad line is skipped and
+#     reported at the top of the generated scene.
+#   - Words are case-insensitive. Turkish letters and plain letters
+#     are the same (kure = küre). Endings are understood (zeminde =
+#     zemin, spheres = sphere) and small typos are tolerated.
+#   - A phrase may have up to 4 words (on top of, gün batımı).
+#   - Colors are 0xAARRGGBB or 0xRRGGBB.
+#   - Words you type that are not known are listed at the top of the
+#     generated scene ("# unknown words"), so you can add them to
+#     prompt_user.txt.
+#
+# KINDS / TURLER
+#   SHAPE  | Type; origin=center|base; below=0.8; hw=1; h=2;
+#            set=key:expr,key:expr; arr.key=n n n n
+#            Type is a shape template name (Sphere, Box, Cone ...).
+#            hw = half width, h = height (both times the size word).
+#            origin = where the shape's own origin is (center of the
+#            body, or its base). below = distance from the origin down
+#            to the bottom, when neither fits. set = template keys to
+#            fill; expressions use {s} size, {hw} half width, {w} width,
+#            {h} height, e.g. {hw}*0.5. arr.key = a list of numbers
+#            (a Revolution profile) multiplied by the size.
+#   MAT    | Type; color=key,key; colors=key,key; palette=key,key;
+#            value=0xFFRRGGBB; set=key:value,key:value
+#            Type is a material template name. Color words in front of
+#            the material ("black red checkerboard") are written as:
+#              color   = the last color goes into every key listed
+#              colors  = one color per key, filled from the RIGHT
+#                        ("red checkerboard" changes color2 only)
+#              palette = one color per key, filled from the LEFT
+#                        ("red cini" changes the first key; "red blue
+#                        cini" the first two)
+#            If none is given, the first color-like key of the template
+#            is used. value = the material's own color. set = other
+#            template keys to change.
+#            Every material type name is a word already (marble,
+#            nazar, turkishtile ...), so only synonyms are needed here.
+#   COLOR  | 0xFFRRGGBB | words
+#   MOD    | 0.6 | words        multiplies the next color (dark, light)
+#   SIZE   | 1.6 | words        multiplies the size of the next shape
+#   NUM    | 2 | words           how many of the next shape
+#   REL    | on | words         between two nouns: "cone ON cylinder"
+#   RELP   | on | words         after the reference noun (Turkish):
+#                                "silindirin ÜSTÜNDE"
+#            relations: on, beside, behind, front, left, right
+#   IMAGE  | [u+1f42a] | words   image for text/image materials (glasstext,
+#            dielectrictext, generated ...). The value goes into the
+#            material's imagePath: an emoji code like [u+1f42a], several
+#            codes like [u+1f1f9][u+1f1f7] (a flag), or a path such as
+#            textures/turkeyFlag.png. "none" removes the template image.
+#   "TEXT IN QUOTES" in the prompt: the text goes into the text key of
+#            the material (text, overlayText or word). It belongs to the
+#            shape just named ("glasstext sphere "ELENA"") or, if it comes
+#            first, to the next shape ("glasstext "ELENA" sphere"). Case
+#            and letters are kept as typed.
+#   SHIFT  | x y z | words    moves the NEXT shape by x y z units. x = right,
+#            y = up, z = toward the camera ("near"). Several SHIFT words
+#            before one shape add up: "far high sphere".
+#   GAP    | 0.05 | words      space between neighbouring objects for the
+#            whole prompt (normal = 0.5). "birbirine yakın" = tight.
+#   ENV    | name; bg=; ambColor=; ambI=; ptColor=; ptI= | words
+#            bg = background color, ambColor and ambI = color and
+#            strength of the ambient (general) light, ptColor and ptI =
+#            color and strength of the point (main) light. Missing
+#            items take the daylight values.
+#   FLOOR  | | words            the ground plane
+#   STOP   | | words            ignored filler words
+#   REMOVE | | words            (user file) forget a word
+# =====================================================================
+
+# ============================== SHAPES ================================
+SHAPE | Sphere; origin=center; hw=1; h=2; set=radius:{hw} | sphere, ball, globe, planet, küre, top, gezegen, bilye
+SHAPE | Box; origin=center; hw=1; h=2; set=width:{w},height:{h},depth:{w} | box, cube, block, küp, kutu, blok
+SHAPE | Cone; origin=base; hw=0.8; h=2; set=radius:{hw},height:{h} | cone, koni, külah
+SHAPE | Cylinder; origin=base; hw=0.6; h=2; set=radius:{hw},height:{h} | cylinder, column, pillar, silindir, sütun, direk
+SHAPE | Disc; origin=center; hw=1; h=2; set=radius:{hw} | disc, disk, coin, madeni para, para
+SHAPE | Torus; origin=center; hw=1.25; h=0.5; set=majorRadius:{s},minorRadius:{s}*0.25 | torus, donut, doughnut, ring, halka, yüzük
+SHAPE | TorusKnot; origin=center; hw=1.39; h=2.78; set=R:{s},r:{s}*0.3 | knot, torus knot, düğüm
+SHAPE | Gem; below=0.82; hw=1; h=1.16; set=radius:{s} | gem, gemstone, jewel, mücevher, değerli taş
+SHAPE | Gyroid; origin=center; hw=1; h=2; set=radius:{hw},cells:2 | gyroid, labyrinth, labirent
+SHAPE | Quadric; origin=center; hw=1; h=2; set=radiusX:{s},radiusY:{s},radiusZ:{s} | superquadric, pillow, yastık, rounded cube, yuvarlak küp
+SHAPE | Quadric; origin=center; hw=1; h=2.8; set=radiusX:{s},radiusY:{s}*1.4,radiusZ:{s},exponent1:1,exponent2:1 | egg, ellipsoid, oval, yumurta, elips
+SHAPE | Quadric; origin=center; hw=1; h=2; set=radiusX:{s},radiusY:{s},radiusZ:{s},exponent1:2,exponent2:2 | octahedron, bipyramid, sekizyüzlü
+
+# ---- Revolution (lathe) shapes: profiles from revolution_en_guide.txt
+SHAPE | Revolution; origin=base; hw=0.5; h=1.2; arr.profile=0 0 0.45 0 0.30 0.55 0.50 1.20 0.46 1.20 0.27 0.57 0 0.08; set=smooth:false | tea glass, çay bardağı, bardak, tea cup
+SHAPE | Revolution; origin=base; hw=0.9; h=2.5; arr.profile=0 0 0.5 0 0.9 0.8 0.4 1.8 0.55 2.3 0.6 2.5 0.5 2.5 0.35 2.3 0.8 0.9 0 0.1; set=smooth:true | vase, vazo
+SHAPE | Revolution; origin=base; hw=0.95; h=3; arr.profile=0 0 0.6 0 0.1 0.15 0.08 1.3 0.9 2.0 0.95 3.0 0.85 3.0 0.8 2.1 0 1.4; set=smooth:true | goblet, wine glass, kadeh, şarap kadehi
+SHAPE | Revolution; origin=base; hw=1.2; h=0.95; arr.profile=0 0 0.4 0 1.2 0.9 1.15 0.95 0.35 0.08 0 0.08; set=smooth:true | bowl, kase, çanak
+SHAPE | Revolution; origin=base; hw=0.6; h=2; arr.profile=0 0 0.6 0 0.6 0.15 0.35 0.35 0.25 1.0 0.4 1.1 0.3 1.2 0.35 1.5 0.3 1.8 0 2.0; set=smooth:true | pawn, chess pawn, piyon
+SHAPE | Revolution; origin=base; hw=0.5; h=6; arr.profile=0 0 0.5 0 0.4 0.3 0.25 4.0 0.38 4.0 0.3 4.1 0.38 4.4 0 6.0; set=smooth:false | minaret, minare
+SHAPE | Revolution; origin=base; hw=1.5; h=0.18; arr.profile=0 0 0.8 0 1.5 0.12 1.5 0.18 0.75 0.1 0 0.1; set=smooth:false | plate, tabak
+SHAPE | Revolution; origin=base; hw=0.6; h=2.5; arr.profile=0 0 0.55 0 0.6 1.2 0.25 1.8 0.22 2.4 0.3 2.5 0.25 2.5 0.2 1.8 0.5 1.2 0 0.1; set=smooth:true | bottle, şişe
+SHAPE | Revolution; origin=base; hw=0.9; h=1.55; arr.profile=0 0 0.9 0 0.9 0.2 0.35 0.25 0.3 1.5 0.28 1.55 0 1.55; set=smooth:false | candle, mum
+SHAPE | Revolution; origin=base; hw=0.8; h=1.15; arr.profile=0 0 0.8 0 0.8 0.15 0.2 0.25 0.15 0.9 0.5 1.0 0.55 1.1 0.4 1.15 0.3 1.1 0 1.1; set=smooth:false | candlestick, şamdan
+SHAPE | Revolution; origin=base; hw=1; h=1.5; arr.profile=0 0 0.9 0 1.0 0.4 0.7 0.9 0.5 1.3 0.6 1.5 0.5 1.5 0.4 1.2 0.6 0.5 0 0.15; set=smooth:true | bell, çan
+SHAPE | Revolution; origin=base; hw=1.1; h=2.3; arr.profile=0 0 0.7 0 1.1 0.9 0.9 1.6 0.5 1.9 0.45 2.2 0.55 2.3 0.45 2.3 0.35 1.9 0.8 1.5 0.6 0.1 0 0.1; set=smooth:true | pitcher, jug, sürahi
+SHAPE | Revolution; origin=base; hw=0.9; h=1.25; arr.profile=0 0 0.7 0 0.9 1.2 0.85 1.25 0.65 0.1 0 0.1; set=smooth:false | bucket, kova
+SHAPE | Revolution; origin=base; hw=1.2; h=1.55; arr.profile=0 0 0.15 0 1.2 1.5 1.15 1.55 0.1 0.1 0 0.1; set=smooth:false | funnel, huni
+SHAPE | Revolution; origin=base; hw=0.65; h=1.05; arr.profile=0 0 0.6 0 0.65 0.8 0.6 1.0 0.62 1.05 0.55 1.05 0.55 0.9 0.58 0.8 0.5 0.1 0 0.1; set=smooth:true | jar, kavanoz
+SHAPE | Revolution; origin=base; hw=0.9; h=1.5; arr.profile=0 0 0.9 0.8 0.2 1.4 0 1.5; set=smooth:false | spinning top, topaç
+SHAPE | Revolution; origin=base; hw=1; h=2; arr.profile=0 0 1.0 0 0.5 2.0 0 2.0; set=smooth:false | frustum, truncated cone, kesik koni
+SHAPE | Revolution; origin=base; hw=1; h=0.3; arr.profile=0.6 0 1.0 0 1.0 0.3 0.6 0.3 0.6 0; set=smooth:false | washer, flat ring, rondela
+
+# ---- more words for existing shapes / var olan sekillere yeni kelimeler (version 5)
+SHAPE | Sphere; origin=center; hw=1; h=2; set=radius:{hw} | balloon, balon, yuvarlak
+SHAPE | Box; origin=center; hw=1; h=2; set=width:{w},height:{h},depth:{w} | cuboid, dice, kare prizma
+SHAPE | Box; origin=center; hw=1.2; h=0.4; set=width:{w},height:{h},depth:{w} | slab, pedestal, podium, platform, plinth, kaide, kürsü, podyum
+SHAPE | Box; origin=center; hw=0.6; h=4; set=width:{w},height:{h},depth:{w} | tower, skyscraper, kule, gökdelen
+SHAPE | Cylinder; origin=base; hw=0.9; h=1.6; set=radius:{hw},height:{h} | barrel, drum, varil, fıçı
+SHAPE | Cylinder; origin=base; hw=0.12; h=3; set=radius:{hw},height:{h} | stick, pole, çubuk, sopa
+SHAPE | Disc; origin=center; hw=1; h=2; set=radius:{hw} | token, medallion, button, jeton, madalyon, düğme
+SHAPE | Torus; origin=center; hw=1.25; h=0.5; set=majorRadius:{s},minorRadius:{s}*0.25 | hoop, bangle, bracelet, bilezik, çember
+SHAPE | Torus; origin=center; hw=1.5; h=1; set=majorRadius:{s},minorRadius:{s}*0.5 | lifebuoy, life ring, can simidi
+SHAPE | Gem; below=0.82; hw=1; h=1.16; set=radius:{s} | brilliant, pırlanta, kesme taş
+SHAPE | Quadric; origin=center; hw=1; h=0.8; set=radiusX:{s},radiusY:{s}*0.4,radiusZ:{s},exponent1:1,exponent2:1 | lens, ufo, flying saucer, uçan daire, mercek
+SHAPE | Quadric; origin=center; hw=1; h=1.4; set=radiusX:{s},radiusY:{s}*0.7,radiusZ:{s},exponent1:1,exponent2:1 | pebble, boulder, rock, çakıl, kaya
+
+# ---- more Revolution (lathe) shapes / yeni donme (torna) sekilleri
+SHAPE | Revolution; origin=base; hw=0.5; h=1.2; arr.profile=0 0 0.45 0 0.30 0.55 0.50 1.20 0.46 1.20 0.27 0.57 0 0.08; set=smooth:false | ince belli, ince belli bardak
+SHAPE | Revolution; origin=base; hw=1.6; h=0.3; arr.profile=0 0 1.4 0 1.6 0.28 1.52 0.3 1.35 0.08 0 0.08; set=smooth:false | tray, tepsi
+SHAPE | Revolution; origin=base; hw=0.7; h=1.1; arr.profile=0 0 0.7 0 0.7 1.1 0.62 1.1 0.62 0.12 0 0.12; set=smooth:false | mug, kupa
+SHAPE | Revolution; origin=base; hw=0.65; h=0.72; arr.profile=0 0 0.3 0 0.4 0.1 0.65 0.72 0.6 0.72 0.37 0.18 0 0.12; set=smooth:false | fincan, coffee cup, turkish coffee cup, kahve fincanı
+SHAPE | Revolution; origin=base; hw=0.9; h=2; arr.profile=0 0 0.9 0 0.9 0.1 0.8 0.35 0.55 0.65 0.25 0.9 0.15 1.0 0.25 1.1 0.55 1.35 0.8 1.65 0.9 1.9 0.9 2.0 0 2.0; set=smooth:false | hourglass, sand clock, kum saati
+SHAPE | Revolution; origin=base; hw=1; h=1; arr.profile=1.0 0 0.98 0.2 0.92 0.4 0.8 0.6 0.6 0.8 0.3 0.95 0 1.0; set=smooth:false | dome, cupola, kubbe
+SHAPE | Revolution; origin=base; hw=0.45; h=3.5; arr.profile=0 0 0.35 0 0.45 0.15 0.45 2.2 0.4 2.7 0.28 3.1 0.12 3.4 0 3.5; set=smooth:false | rocket, roket
+SHAPE | Revolution; origin=base; hw=0.9; h=4; arr.profile=0 0 0.9 0 0.55 3.0 0.8 3.0 0.8 3.2 0.55 3.2 0.55 3.6 0 4.0; set=smooth:false | lighthouse, deniz feneri
+SHAPE | Revolution; origin=base; hw=0.95; h=1.6; arr.profile=0 0 0.25 0 0.2 0.85 0.95 0.85 0.9 1.1 0.6 1.45 0 1.6; set=smooth:false | mushroom, mantar
+SHAPE | Revolution; origin=base; hw=1; h=2.15; arr.profile=0 0 0.8 0 1.0 0.5 0.75 1.0 0.7 1.05 0.55 1.1 0.62 1.45 0.5 1.75 0.3 1.8 0.15 1.95 0.1 2.1 0 2.15; set=smooth:false | çaydanlık, double teapot, turkish teapot
+SHAPE | Revolution; origin=base; hw=0.75; h=1.45; arr.profile=0 0 0.75 0 0.55 0.45 0.32 1.05 0.3 1.3 0.45 1.45 0 1.45; set=smooth:false | cezve, turkish coffee pot, coffee pot
+SHAPE | Revolution; origin=base; hw=0.8; h=1.05; arr.profile=0 0 0.5 0 0.7 0.9 0.8 0.9 0.8 1.05 0.68 1.05 0.47 0.12 0 0.12; set=smooth:false | flower pot, flowerpot, saksı
+
+# ============================== FLOOR =================================
+FLOOR | | floor, ground, zemin, yer, table, masa
+
+# ---- more floor words / yeni zemin kelimeleri
+FLOOR | | plane, surface, desk, counter, tezgah, sehpa, yüzey, düzlem
+
+# ============================ MATERIALS ===============================
+# ---- metals
+MAT | Metallic; color=albedo,emissionColor; value=0xFFD4AF37 | gold, golden, altın
+MAT | Metallic; color=albedo,emissionColor; value=0xFFC0C0C0 | silver, gümüş
+MAT | Metallic; color=albedo,emissionColor; value=0xFFCD7F32 | bronze, bronz
+MAT | Metallic; color=albedo,emissionColor; value=0xFFB76E79 | rose gold, gül altını
+MAT | Metallic; color=albedo,emissionColor; value=0xFF8A8D8F | steel, çelik
+MAT | Metallic; color=albedo,emissionColor; value=0xFFE8E8EC; set=roughness:0.02,reflectivity:0.9 | chrome, krom
+MAT | Metallic; color=albedo,emissionColor; value=0xFFFFFFFF; set=roughness:0.0,reflectivity:0.95 | mirror, ayna
+MAT | Metallic; color=albedo,emissionColor | metal, metallic, metalik
+MAT | HotCopper; palette=copperColor,patinaColor | copper, bakır
+MAT | AnodizedMetal; palette=baseColor | anodized, anodized metal, eloksal
+MAT | VikingMetal; palette=baseColor,rustColor | viking metal, rusty metal, paslı metal
+
+# ---- glass, crystal, liquids
+MAT | Glass; palette=glassColor | glass, cam
+MAT | PureDielectric; palette=glassColor | pure glass, real glass, crystal glass, gerçek cam, kristal cam
+MAT | ColoredGlass; palette=baseColor | colored glass, renkli cam
+MAT | StainedGlass; palette=glassColor | stained glass, vitray
+MAT | CesmiBulbul; palette=glassColor,blueColor,whiteColor | çeşm-i bülbül, bulbul glass
+MAT | Diamond; palette=baseColor | diamond, elmas
+MAT | Amber; palette=baseColor,deepColor | amber, kehribar
+MAT | Translucent; palette=baseColor | translucent, jelly, jöle, yarı saydam
+MAT | SoapBubble | bubble, soap bubble, sabun köpüğü
+MAT | ColorDiffuse; palette=baseColor; value=0xFF4488CC; set=transparency:0.6,reflectivity:0.25,ior:1.33 | water, su
+MAT | ColorDiffuse; palette=baseColor; value=0xFFCCEEFF; set=transparency:0.5,reflectivity:0.3,ior:1.31 | ice, buz
+MAT | XRay; palette=baseColor | xray, x-ray, röntgen
+
+# ---- wood, stone, plain surfaces
+MAT | WoodGrain; palette=woodColor | wood, wooden, ahşap, tahta
+MAT | NordicWood; palette=woodColor,grainColor | nordic wood
+MAT | Marble; palette=baseColor,veinColor | marble, mermer
+MAT | MoonSurface; palette=moonColor | moon surface, moon, ay yüzeyi, ay
+MAT | RuneStone; palette=stoneColor,runeColor | rune stone, rün taşı
+MAT | VikingRune; palette=stoneColor,runeColor | viking rune
+MAT | Diffuse; palette=color | matte, plain, mat, düz
+MAT | Lambert; palette=color | lambert, clay, kil
+MAT | Phong; palette=diffuseColor | phong, plastic, shiny, plastik, parlak
+MAT | FractalBark; palette=darkColor,lightColor | bark, tree bark, kabuk, ağaç kabuğu
+MAT | FractalFire | fire, flame, ateş, alev
+MAT | LavaFlow; palette=hotColor,coolColor | lava
+MAT | HexagonalHoneycomb; palette=borderColor | honeycomb, petek
+MAT | Random | random, rastgele
+
+# ---- patterns on surfaces
+MAT | Checkerboard; colors=color1,color2 | checkerboard, checkered, chess, dama, satranç
+MAT | RectangleChecker; colors=color1,color2 | rectangle checker, brick checker, dikdörtgen dama
+MAT | Striped; colors=color1,color2 | striped, stripes, çizgili, şeritli
+MAT | OpticalIllusion; colors=color1,color2 | optical illusion, illusion, illüzyon
+MAT | CircleTexture; palette=solidColor,patternColor | polka dot, dots, benekli, puantiyeli
+MAT | StarryNight; palette=baseColor,starColor | starry night, starry, yıldızlı gece, yıldızlı
+MAT | Wave; palette=colorA,colorB,foamColor | wave, waves, dalga, dalgalı
+MAT | Hokusai; palette=waterColor,foamColor | hokusai, great wave
+MAT | Orbital; palette=centerColor,orbitColor | orbital, atom, yörünge
+MAT | Rainbow; palette=baseColor | rainbow, gökkuşağı
+MAT | AuroraCeramic; palette=baseColor,auroraColor | aurora, northern lights, kuzey ışıkları
+
+# ---- Turkish, Ottoman and regional art
+MAT | Nazar; palette=blueColor,whiteColor | nazar, evil eye, nazar boncuğu
+MAT | Cini; palette=baseColor,patternColor,accentColor | çini, iznik
+MAT | TurkishTile; palette=baseColor,patternColor | turkish tile, osmanlı çinisi
+MAT | CeramicTile; palette=tileColor,groutColor | ceramic, ceramic tile, tile, tiles, seramik, fayans
+MAT | DamaskCeramic | damask, şam işi
+MAT | Ebru; palette=groundColor,goldColor | ebru, marbling
+MAT | Mosaic; palette=baseColor,tileColor | mosaic, mozaik
+MAT | CarpetTexture; palette=baseColor,patternColor | carpet, rug, halı
+MAT | KilimRosemaling; palette=kilimColor,rosemalingColor,accentColor | kilim, rosemaling
+MAT | CalligraphyRune; palette=parchmentColor,inkColor,goldLeafColor | calligraphy, parchment, hat sanatı, parşömen
+MAT | HamamSauna; palette=marbleColor,woodColor,steamColor | hamam, sauna, turkish bath
+MAT | AfricanKente | kente, african cloth
+MAT | NordicWeave; palette=primaryColor,secondaryColor,accentColor | nordic weave, weave, dokuma
+MAT | NorwegianRose; palette=woodColor,roseColor | norwegian rose
+MAT | TelemarkPattern; palette=baseColor,patternColor,accentColor | telemark
+MAT | TulipFjord; palette=tulipColor,fjordColor,stemColor | tulip, lale
+MAT | CoffeeFjord; palette=coffeeColor,fjordColor | coffee, kahve
+MAT | BrunostCheese; palette=cheeseColor,caramelColor | brunost, cheese, peynir
+MAT | Salmon; palette=fleshColor,skinColor,fatColor | salmon, somon
+MAT | Simit; palette=crustColor,sesameColor,softColor | simit, bagel
+MAT | Baklava; palette=pastryColor,syrupColor,nutColor | baklava
+
+# ---- text and image materials / yazili ve resimli malzemeler (version 5)
+# "set=" can fill any template key, so a word can carry its own text:
+#   MAT | GlassText; set=text:ELENA | elenaglasstext, Elena glass text
+# "set=" ile bir kelime kendi yazisini tasiyabilir. Tirnak icinde yazilan metin bunun ustune yazar.
+MAT | GlassText; set=text:ELENA | elenaglasstext, Elena glass text
+MAT | GlassText; palette=glassColor | glass text, text glass, yazılı cam
+MAT | PureDielectricText; palette=glassColor | pure glass text, real glass text, gerçek yazılı cam
+MAT | PhongText | phong text, plastic text, yazılı plastik
+MAT | PixelArt | pixel art, pixelart, pixelated, pixel, piksel, pikselli
+
+# ---- more metals / daha fazla metal
+MAT | Metallic; color=albedo,emissionColor; value=0xFFE5E4E2 | platinum, platin
+MAT | Metallic; color=albedo,emissionColor; value=0xFF878681 | titanium, titanyum
+MAT | Metallic; color=albedo,emissionColor; value=0xFFB5A642 | brass, pirinç
+MAT | Metallic; color=albedo,emissionColor; value=0xFF5A5A5E | iron, cast iron, demir, dökme demir
+MAT | Metallic; color=albedo,emissionColor; value=0xFFD9D9DB | aluminum, aluminium, alüminyum
+MAT | Metallic; color=albedo,emissionColor; value=0xFF2B2B2E | gunmetal, black metal, siyah metal
+MAT | Metallic; color=albedo,emissionColor; value=0xFF8E9196 | pewter, kalay
+MAT | Metallic; color=albedo,emissionColor; value=0xFFA8A9AD | nickel, nikel
+
+# ---- more glass, gems and liquids / cam, tas ve sivilar
+MAT | Glass; palette=glassColor; value=0xFFE0115F | ruby, yakut
+MAT | Glass; palette=glassColor; value=0xFF50C878 | emerald, zümrüt
+MAT | Glass; palette=glassColor; value=0xFF0F52BA | sapphire, safir
+MAT | Glass; palette=glassColor; value=0xFF9966CC | amethyst, ametist
+MAT | Glass; palette=glassColor; value=0xFFFFC87C | topaz
+MAT | Glass; palette=glassColor; value=0xFF5A5F66 | smoked glass, füme cam, dumanlı cam
+MAT | Glass; palette=glassColor; value=0xFF722F37 | wine, red wine, şarap
+MAT | Translucent; palette=baseColor; value=0xFFE8F0F4 | frosted glass, milk glass, buzlu cam
+MAT | Amber; palette=baseColor,deepColor; value=0xFFE8A317 | honey
+
+# ---- more everyday surfaces / gunluk yuzeyler
+MAT | Diffuse; palette=color; value=0xFFA0522D | brick, tuğla
+MAT | Diffuse; palette=color; value=0xFF9A9A98 | concrete, beton
+MAT | Lambert; palette=color; value=0xFF7D7F7D | granite, granit
+MAT | Lambert; palette=color; value=0xFFC9A66B | sandstone, kumtaşı
+MAT | Lambert; palette=color; value=0xFF3E8E41 | grass, çimen
+MAT | Lambert; palette=color; value=0xFF6B4423 | soil, dirt, toprak
+MAT | Lambert; palette=color; value=0xFFF8F4E8 | paper, kağıt
+MAT | Lambert; palette=color; value=0xFF6B3F25 | leather, deri
+MAT | Lambert; palette=color; value=0xFF2A2A2A | rubber, lastik, kauçuk
+MAT | Phong; palette=diffuseColor; value=0xFF4E2A1A | chocolate, çikolata
+MAT | Phong; palette=diffuseColor; value=0xFFF7F7F2 | porcelain, porselen
+MAT | Phong; palette=diffuseColor; value=0xFFF0EAD6 | pearl, inci
+MAT | Phong; palette=diffuseColor; value=0xFF0B0B10 | obsidian, onyx, obsidyen, oniks
+
+# ============================== COLORS ================================
+COLOR | 0xFFFF0000 | red, kırmızı
+COLOR | 0xFFDC143C | crimson, kızıl
+COLOR | 0xFF0000FF | blue, mavi
+COLOR | 0xFF87CEEB | sky blue, gök mavisi
+COLOR | 0xFF000080 | navy, lacivert
+COLOR | 0xFF4B0082 | indigo, çivit
+COLOR | 0xFF00AA00 | green, yeşil
+COLOR | 0xFF32CD32 | lime
+COLOR | 0xFF808000 | olive, zeytin yeşili
+COLOR | 0xFF98FF98 | mint, nane
+COLOR | 0xFF008080 | teal, petrol yeşili
+COLOR | 0xFF00CED1 | turquoise, turkuaz
+COLOR | 0xFF00FFFF | cyan, camgöbeği
+COLOR | 0xFFFFDD00 | yellow, sarı
+COLOR | 0xFFFF8800 | orange, turuncu
+COLOR | 0xFFFF7F50 | coral, mercan
+COLOR | 0xFFFFDAB9 | peach, şeftali
+COLOR | 0xFFCC5B3A | terracotta, kiremit
+COLOR | 0xFF8800CC | purple, mor
+COLOR | 0xFFEE82EE | violet, menekşe
+COLOR | 0xFFE6E6FA | lavender, lavanta
+COLOR | 0xFFFF00FF | magenta, eflatun
+COLOR | 0xFFFF69B4 | pink, pembe
+COLOR | 0xFF800000 | maroon, bordo
+COLOR | 0xFF800020 | burgundy
+COLOR | 0xFF8B4513 | brown, kahverengi
+COLOR | 0xFFD2B48C | tan, ten rengi
+COLOR | 0xFFF0E68C | khaki, haki
+COLOR | 0xFFE0C9A0 | sand, kum rengi
+COLOR | 0xFFF5F5DC | beige, bej
+COLOR | 0xFFFFFDD0 | cream, krem
+COLOR | 0xFFFFFFF0 | ivory, fildişi
+COLOR | 0xFFFFFFFF | white, beyaz
+COLOR | 0xFF808080 | gray, grey, gri
+COLOR | 0xFF202020 | black, siyah
+
+# ---- more colors / yeni renkler (version 5)
+COLOR | 0xFF000080 | navy blue
+COLOR | 0xFF4169E1 | royal blue, kraliyet mavisi
+COLOR | 0xFF89CFF0 | baby blue, bebek mavisi
+COLOR | 0xFF007FFF | azure, azur
+COLOR | 0xFF228B22 | forest green, orman yeşili
+COLOR | 0xFF50C878 | emerald green, zümrüt yeşili
+COLOR | 0xFF2E8B57 | sea green, deniz yeşili
+COLOR | 0xFFFF2400 | scarlet
+COLOR | 0xFFFF1493 | hot pink, deep pink, koyu pembe
+COLOR | 0xFFFF00FF | fuchsia, fuşya
+COLOR | 0xFFDA70D6 | orchid, orkide
+COLOR | 0xFF8E4585 | plum, erik
+COLOR | 0xFFC8A2C8 | lilac, leylak
+COLOR | 0xFF954535 | chestnut, kestane
+COLOR | 0xFFC68E17 | caramel, karamel
+COLOR | 0xFFE1AD01 | mustard, hardal
+COLOR | 0xFFF4C430 | saffron, safran
+COLOR | 0xFFFBCEB1 | apricot, kayısı
+COLOR | 0xFF36454F | charcoal, kömür rengi
+COLOR | 0xFF708090 | slate, arduvaz
+COLOR | 0xFFB7410E | rust, paslı
+COLOR | 0xFFDE3163 | cherry, kiraz
+COLOR | 0xFFFC5A8D | strawberry, çilek rengi
+COLOR | 0xFFFFF44F | lemon, limon rengi
+COLOR | 0xFF6F2DA8 | grape, üzüm rengi
+COLOR | 0xFFFF6347 | tomato, domates rengi
+COLOR | 0xFF7B3F00 | chocolate brown, çikolata kahverengi
+COLOR | 0xFFDAA520 | goldenrod, altın sarısı
+COLOR | 0xFFF5DEB3 | wheat, buğday rengi
+
+# ===================== COLOR AND SIZE MODIFIERS =======================
+MOD | 0.55 | dark, koyu
+MOD | 1.4 | light, açık
+MOD | 1.25 | pale, soluk
+SIZE | 1.6 | big, large, büyük, iri
+SIZE | 2.2 | huge, giant, devasa, dev, kocaman
+SIZE | 0.5 | small, little, küçük, minik, ufak
+SIZE | 0.3 | tiny, mini, minicik
+SIZE | 2.2 | very big, very large, çok büyük
+SIZE | 0.3 | very small, very little, çok küçük
+
+# ---- more modifiers and sizes / yeni ayarlayicilar ve boyutlar (version 5)
+MOD | 0.35 | very dark, çok koyu
+MOD | 1.7 | very light, çok açık
+MOD | 1.15 | bright, vivid, canlı
+MOD | 1.3 | pastel
+MOD | 0.75 | deep, derin
+SIZE | 1.0 | medium, normal, medium sized, orta boy
+SIZE | 3.0 | gigantic, enormous, colossal, muazzam
+SIZE | 0.15 | microscopic, minuscule, mikroskobik
+SIZE | 1.3 | slightly bigger, biraz büyük
+SIZE | 0.75 | slightly smaller, biraz küçük
+
+# ================================ COUNTS ==============================
+# Digits (3 spheres) work without a line here. "bir" is a filler word.
+NUM | 1 | one
+NUM | 2 | two, iki
+NUM | 3 | three, üç
+NUM | 4 | four, dört
+NUM | 5 | five, beş
+NUM | 6 | six, altı
+NUM | 7 | seven, yedi
+NUM | 8 | eight, sekiz
+NUM | 9 | nine, dokuz
+NUM | 10 | ten
+
+# ---- more counts / yeni sayilar (version 5)
+NUM | 11 | eleven
+NUM | 12 | twelve, dozen, düzine
+NUM | 2 | pair, couple, çift
+NUM | 3 | few, birkaç, bir kaç
+NUM | 4 | several
+
+# ============================== RELATIONS =============================
+REL | on | on, on top of, above, over
+REL | beside | beside, next to, near
+REL | behind | behind, in back of
+REL | front | front, in front of
+REL | left | left of, to the left of, on the left of
+REL | right | right of, to the right of, on the right of
+RELP | on | üstünde, üzerinde, üstüne, üzerine
+RELP | beside | yanında, yanına, yanındaki
+RELP | behind | arkasında, arkasına
+RELP | front | önünde, önüne
+RELP | left | solunda, soluna
+RELP | right | sağında, sağına
+
+# ---- more relations / yeni iliskiler (version 5)
+REL | on | onto, upon, atop, resting on, sitting on, standing on, placed on
+REL | beside | alongside, adjacent to, by the side of
+RELP | on | tepesinde, tepesine
+RELP | front | karşısında, karşısına
+RELP | beside | yakınında, yakınına, civarında
+
+# ============================= ENVIRONMENTS ===========================
+ENV | day; bg=0xFF87CEEB; ambColor=0xFFFFFFFF; ambI=0.6; ptColor=0xFFFFFFFF; ptI=1.0 | day, daylight, gündüz
+ENV | night; bg=0xFF05051A; ambColor=0xFF6070B0; ambI=0.25; ptColor=0xFFCCDDFF; ptI=0.7 | night, gece
+ENV | moonlight; bg=0xFF0A0F2C; ambColor=0xFF7080C0; ambI=0.3; ptColor=0xFFDDE6FF; ptI=0.6 | moonlight, ay ışığı
+ENV | sunset; bg=0xFFFF7A3C; ambColor=0xFFFFB080; ambI=0.45; ptColor=0xFFFF9955; ptI=1.0 | sunset, gün batımı, akşam
+ENV | dawn; bg=0xFFF4B6C2; ambColor=0xFFFFD6DC; ambI=0.5; ptColor=0xFFFFC8A0; ptI=0.9 | dawn, sunrise, şafak, gün doğumu
+ENV | studio; bg=0xFF303030; ambColor=0xFFFFFFFF; ambI=0.5; ptColor=0xFFFFFFFF; ptI=1.0 | studio, stüdyo
+ENV | white; bg=0xFFFFFFFF; ambColor=0xFFFFFFFF; ambI=0.7; ptColor=0xFFFFFFFF; ptI=0.9 | white background, beyaz fon
+ENV | black; bg=0xFF000000; ambColor=0xFFFFFFFF; ambI=0.4; ptColor=0xFFFFFFFF; ptI=1.0 | black background, siyah fon
+ENV | space; bg=0xFF000008; ambColor=0xFF404060; ambI=0.2; ptColor=0xFFFFFFFF; ptI=1.2 | space, uzay
+ENV | cloudy; bg=0xFFB8C2CC; ambColor=0xFFE8EEF4; ambI=0.8; ptColor=0xFFE0E6EC; ptI=0.5 | cloudy, overcast, bulutlu
+ENV | foggy; bg=0xFFB0B8BC; ambColor=0xFFE0E4E6; ambI=0.8; ptColor=0xFFFFFFFF; ptI=0.5 | foggy, fog, sisli
+ENV | snow; bg=0xFFE8F0F8; ambColor=0xFFF0F6FF; ambI=0.8; ptColor=0xFFFFFFFF; ptI=0.8 | snow, snowy, kar, karlı
+ENV | desert; bg=0xFFE8C98A; ambColor=0xFFFFE8B0; ambI=0.6; ptColor=0xFFFFF0C8; ptI=1.2 | desert, çöl
+ENV | underwater; bg=0xFF0A4A6E; ambColor=0xFF60B0D0; ambI=0.5; ptColor=0xFFB0E0F0; ptI=0.8 | underwater, su altı
+ENV | candlelight; bg=0xFF1A0E08; ambColor=0xFFFFB060; ambI=0.25; ptColor=0xFFFFA040; ptI=0.9 | candlelight, mum ışığı
+ENV | neon; bg=0xFF10001A; ambColor=0xFFFF40C0; ambI=0.35; ptColor=0xFF40E0FF; ptI=1.0 | neon
+
+# ---- more environments / yeni ortamlar (version 5)
+ENV | dusk; bg=0xFF3B3A6B; ambColor=0xFF8878B8; ambI=0.35; ptColor=0xFFFFB090; ptI=0.7 | dusk, twilight, alacakaranlık
+ENV | noon; bg=0xFF9AD6FF; ambColor=0xFFFFFFFF; ambI=0.7; ptColor=0xFFFFFFF0; ptI=1.2 | noon, midday, öğle
+ENV | midnight; bg=0xFF000010; ambColor=0xFF404878; ambI=0.2; ptColor=0xFFB8C8FF; ptI=0.5 | midnight, gece yarısı
+ENV | rainy; bg=0xFF7A8794; ambColor=0xFFC8D2DC; ambI=0.7; ptColor=0xFFD8E0E8; ptI=0.4 | rain, rainy, yağmurlu, yağmur
+ENV | stormy; bg=0xFF3A424C; ambColor=0xFF8898A8; ambI=0.4; ptColor=0xFFC0CCD8; ptI=0.5 | storm, stormy, fırtına, fırtınalı
+ENV | forest; bg=0xFF86B8A0; ambColor=0xFFCFE8D0; ambI=0.6; ptColor=0xFFFFF4D0; ptI=0.9 | forest, orman
+ENV | arctic; bg=0xFFD8EAF6; ambColor=0xFFEAF4FF; ambI=0.8; ptColor=0xFFFFFFFF; ptI=0.8 | arctic, polar, kutup
+ENV | goldenhour; bg=0xFFFFC677; ambColor=0xFFFFD9A0; ambI=0.5; ptColor=0xFFFFC070; ptI=1.1 | golden hour, altın saat
+ENV | starrysky; bg=0xFF020213; ambColor=0xFF303860; ambI=0.25; ptColor=0xFFDDE6FF; ptI=0.6 | starry sky, yıldızlı gökyüzü
+ENV | spotlight; bg=0xFF000000; ambColor=0xFFFFFFFF; ambI=0.1; ptColor=0xFFFFFFFF; ptI=1.6 | spotlight, sahne ışığı
+ENV | dramatic; bg=0xFF101015; ambColor=0xFF606070; ambI=0.15; ptColor=0xFFFFE8D0; ptI=1.5 | dramatic, dramatik
+
+# ============================== SHIFT / GAP ===========================
+# SHIFT moves the next shape: x = right, y = up, z = toward the camera.
+SHIFT | 0 0 1.5 | near, close, closer, yakın, ileride
+SHIFT | 0 0 3 | very near, very close, çok yakın
+SHIFT | 0 0 -2 | far, distant, uzak, geride
+SHIFT | 0 0 -4 | very far, çok uzak
+SHIFT | 0 1.5 0 | high, raised, yüksek, havada
+SHIFT | 0 3 0 | very high, çok yüksek
+SHIFT | -2 0 0 | leftmost, sola kaydır
+SHIFT | 2 0 0 | rightmost, sağa kaydır
+# GAP is the space between objects of the whole prompt (normal 0.5).
+GAP | 0.05 | close together, tight, together, birbirine yakın, bir birine yakın, birbirlerine yakın, bir birlerine yakın, birbirinin yanında, bitişik, sıkışık, yan yana yakın
+GAP | 0.0 | touching, adjacent, birbirine değen, bir birine değen, birbirine çok yakın, bir birine çok yakın, birbirlerine çok yakın
+GAP | 2.0 | far apart, apart, spread, birbirinden uzak, bir birinden uzak, birbirlerinden uzak, aralıklı
+
+# ---- more shifts and gaps / yeni kaydirma ve aralik kelimeleri (version 5)
+SHIFT | 0 -1.5 0 | lower, lowered, alçak, aşağıda
+SHIFT | -4 0 0 | far left, en sol, en solda
+SHIFT | 4 0 0 | far right, en sağ, en sağda
+GAP | 1.0 | spaced out, loosely, wide apart, rahat aralıklı, geniş aralıklı
+
+# ============================== IMAGES ===============================
+# Used with text/image materials: glasstext sphere "ELENA" camel
+IMAGE | none | no image, without image, resimsiz, görselsiz, bayraksız
+IMAGE | textures/turkeyFlag.png | reel turkish flag, gerçek türk bayrağı
+IMAGE | [u+1f1f9][u+1f1f7] | turkish flag, flag of turkey, türk bayrağı, bayrak
+IMAGE | [u+1f1ea][u+1f1f8] | spanish flag, bandera de españa, ispanyol bayrağı
+IMAGE | [u+1f1e7][u+1f1f7] | brazilian flag, brezilya bayrağı
+IMAGE | [u+1f1fa][u+1f1f8] | us flag, american flag, amerikan bayrağı
+IMAGE | [u+1f1ec][u+1f1e7] | british flag, uk flag, ingiliz bayrağı
+IMAGE | [u+1f1e9][u+1f1ea] | german flag, alman bayrağı
+IMAGE | [u+1f1eb][u+1f1f7] | french flag, fransız bayrağı
+IMAGE | [u+1f1ee][u+1f1f9] | italian flag, italyan bayrağı
+IMAGE | [u+1f1e8][u+1f1fa] | cuban flag, küba bayrağı
+IMAGE | [u+1f1f2][u+1f1fd] | mexican flag, meksika bayrağı
+IMAGE | [u+1f1e6][u+1f1f7] | argentine flag, arjantin bayrağı
+IMAGE | [u+1f42a] | camel, deve
+IMAGE | [u+1f431] | cat, kedi
+IMAGE | [u+1f436] | dog, köpek
+IMAGE | [u+2764] | heart, kalp
+IMAGE | [u+2b50] | star, yıldız
+IMAGE | [u+1f319] | crescent, hilal
+IMAGE | [u+262a] | star and crescent, ay yıldız
+IMAGE | [u+2600] | sun, güneş
+IMAGE | [u+1f339] | rose, gül
+IMAGE | [u+1f9ff] | evil eye amulet, nazar amuleti
+IMAGE | [u+1f375] | tea, çay
+IMAGE | [u+1f54c] | mosque, cami
+IMAGE | [u+1f30d] | earth, dünya
+
+# ---- more flags / yeni bayraklar (version 5)
+IMAGE | [u+1f1e6][u+1f1ff] | azerbaijani flag, flag of azerbaijan, azerbaycan bayrağı
+IMAGE | [u+1f1f8][u+1f1e6] | saudi flag, flag of saudi arabia, suudi bayrağı
+IMAGE | [u+1f1ea][u+1f1ec] | egyptian flag, flag of egypt, mısır bayrağı
+IMAGE | [u+1f1ef][u+1f1f5] | japanese flag, flag of japan, japon bayrağı
+IMAGE | [u+1f1e8][u+1f1f3] | chinese flag, flag of china, çin bayrağı
+IMAGE | [u+1f1f7][u+1f1fa] | russian flag, flag of russia, rus bayrağı
+IMAGE | [u+1f1ee][u+1f1f3] | indian flag, flag of india, hindistan bayrağı
+IMAGE | [u+1f1f0][u+1f1f7] | south korean flag, korean flag, güney kore bayrağı
+IMAGE | [u+1f1ec][u+1f1f7] | greek flag, flag of greece, yunan bayrağı
+IMAGE | [u+1f1f3][u+1f1f1] | dutch flag, flag of netherlands, hollanda bayrağı
+IMAGE | [u+1f1f5][u+1f1f9] | portuguese flag, flag of portugal, portekiz bayrağı
+IMAGE | [u+1f1e8][u+1f1ed] | swiss flag, flag of switzerland, isviçre bayrağı
+IMAGE | [u+1f1f8][u+1f1ea] | swedish flag, flag of sweden, isveç bayrağı
+IMAGE | [u+1f1f3][u+1f1f4] | norwegian flag, flag of norway, norveç bayrağı
+IMAGE | [u+1f1e6][u+1f1fa] | australian flag, flag of australia, avustralya bayrağı
+IMAGE | [u+1f1e8][u+1f1e6] | canadian flag, flag of canada, kanada bayrağı
+IMAGE | [u+1f1ee][u+1f1f7] | iranian flag, flag of iran, iran bayrağı
+IMAGE | [u+1f1f5][u+1f1f0] | pakistani flag, flag of pakistan, pakistan bayrağı
+IMAGE | [u+1f1ea][u+1f1fa] | eu flag, european flag, avrupa birliği bayrağı
+IMAGE | [u+1f1e8][u+1f1f1] | chilean flag, flag of chile, şili bayrağı
+IMAGE | [u+1f1e8][u+1f1f4] | colombian flag, flag of colombia, kolombiya bayrağı
+IMAGE | [u+1f1f5][u+1f1ea] | peruvian flag, flag of peru, peru bayrağı
+IMAGE | [u+1f1fb][u+1f1ea] | venezuelan flag, flag of venezuela, venezuela bayrağı
+IMAGE | [u+1f1ea][u+1f1e8] | ecuadorian flag, flag of ecuador, ekvador bayrağı
+IMAGE | [u+1f1fa][u+1f1fe] | uruguayan flag, flag of uruguay, uruguay bayrağı
+IMAGE | [u+1f1e7][u+1f1f4] | bolivian flag, flag of bolivia, bolivya bayrağı
+IMAGE | [u+1f1f5][u+1f1fe] | paraguayan flag, flag of paraguay, paraguay bayrağı
+
+# ---- more emoji images / yeni emoji resimleri
+IMAGE | [u+1f40e] | horse, beygir
+IMAGE | [u+1f981] | lion, aslan
+IMAGE | [u+1f42f] | tiger, kaplan
+IMAGE | [u+1f43b] | bear
+IMAGE | [u+1f985] | eagle, kartal
+IMAGE | [u+1f989] | owl, baykuş
+IMAGE | [u+1f43a] | wolf, kurt
+IMAGE | [u+1f98a] | fox, tilki
+IMAGE | [u+1f422] | turtle, kaplumbağa
+IMAGE | [u+1f42c] | dolphin, yunus
+IMAGE | [u+1f41f] | fish, balık
+IMAGE | [u+1f98b] | butterfly, kelebek
+IMAGE | [u+1f41d] | honeybee, bal arısı
+IMAGE | [u+1f426] | bird, sparrow, serçe
+IMAGE | [u+1f54a] | dove, güvercin
+IMAGE | [u+1f338] | cherry blossom, sakura, kiraz çiçeği
+IMAGE | [u+1f33b] | sunflower, ayçiçeği
+IMAGE | [u+1f340] | clover, yonca
+IMAGE | [u+1f333] | tree, ağaç
+IMAGE | [u+1f334] | palm tree, palmiye
+IMAGE | [u+1f337] | tulip emoji, lale emojisi
+IMAGE | [u+2744] | snowflake, kar tanesi
+IMAGE | [u+26a1] | lightning, bolt, yıldırım, şimşek
+IMAGE | [u+1f4a7] | droplet, water drop, damla, su damlası
+IMAGE | [u+2601] | cloud, bulut
+IMAGE | [u+1f3d4] | mountain, mountains
+IMAGE | [u+1f30b] | volcano, yanardağ
+IMAGE | [u+1f3f0] | castle, şato, kale
+IMAGE | [u+26ea] | church, kilise
+IMAGE | [u+1f697] | automobile, araba
+IMAGE | [u+2708] | airplane, aeroplane, uçak
+IMAGE | [u+1f6b2] | bicycle, bisiklet
+IMAGE | [u+26bd] | football, soccer, futbol
+IMAGE | [u+1f381] | gift, present, hediye
+IMAGE | [u+1f382] | cake, birthday cake, pasta
+IMAGE | [u+1f34e] | apple, elma
+IMAGE | [u+1f349] | watermelon, karpuz
+IMAGE | [u+1f355] | pizza
+IMAGE | [u+1f35e] | bread, ekmek
+IMAGE | [u+1f4d6] | book, kitap
+IMAGE | [u+270f] | pencil, kalem
+IMAGE | [u+1f451] | crown, tiara
+IMAGE | [u+2693] | anchor, çapa
+IMAGE | [u+1f3fa] | amphora, amfora
+IMAGE | [u+1f3ee] | lantern, fener
+IMAGE | [u+1f3b5] | music, music note, müzik, nota
+IMAGE | [u+1f499] | blue heart, mavi kalp
+IMAGE | [u+1f49a] | green heart, yeşil kalp
+IMAGE | [u+1f49b] | yellow heart, sarı kalp
+IMAGE | [u+1f49c] | purple heart, mor kalp
+IMAGE | [u+1f600] | smile, smiley, happy face, gülen yüz
+IMAGE | [u+1f389] | party, confetti, kutlama, konfeti
+IMAGE | [u+1f44d] | thumbs up, beğeni
+
+# ================================ FILLER ==============================
+STOP | | a, an, the, and, with, of, in, at, to, it, is, are, ve, ile, bir, bu, şu
+STOP | | text, written, saying, says, yazılı, yazan, yazısı, draw, make, create, show, render, scene, image, picture, please, çiz, yap, oluştur, göster, sahne, resim, görsel, lütfen
+
+# ---- more filler words / yeni dolgu kelimeleri (version 5)
+STOP | | some, that, this, those, from, which, also, just, very, into, made, place, placed, build, generate, give, want, need, like, would
+STOP | | olan, olsun, bulunan, için, tane, adet, bana, biraz, ayrıca, gibi, olarak, görünen, duran, dursun, yerleştir, ekle, istiyorum

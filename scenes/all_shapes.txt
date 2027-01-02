@@ -1,0 +1,452 @@
+# =============
+# all_shapes.txt
+# =============
+
+# Camera Settings
+Camera mainCamera {
+    position = P(0.00, 1.00, 5.00);
+    lookAt = P(0.00, 0.00, -5.00);
+    upVector = V(0.00, 1.00, 0.00);
+    fov = 75.18;
+    orthographic = false;
+    maxRecursionDepth = 1; // Max depth is 4
+    ssGridCount = 1; // Max sampling is 2
+    extraDepth = 0;
+    extraSampling = 0;
+    renderThreads = 1;
+    firstAnimationPoint = P(0.00, 0.00, 0.00);
+    secondAnimationPoint = P(0.00, 0.00, 0.00);
+    reflective = true;
+    refractive = true;
+    shadowsEnabled = true;
+    selfShadowsEnabled = false;
+    useBackgroundColor = false;
+}
+
+# Renderer Settings
+Renderer Settings {
+    width = 512; // Max width is 640
+    height = 512; // Max height is 480
+    backgroundColor = 0xFF0000FF;
+}
+
+# Lighting
+MuratAmbientLight ambient {
+    name = ambient;
+    color = 0xFFFFFFFF;
+    intensity = 1.0;
+    firstAnimationIntensity = 0.0;
+    secondAnimationIntensity = 0.0;
+    positionDelta = [0.0, 0.0, 0.0];
+    colorDelta = [0, 0, 0, 0];
+}
+
+MuratPointLight point {
+    name = point;
+    position = P(2.000, 5.000, 2.000);
+    color = 0xFFFFFFFF;
+    intensity = 1.0;
+    firstAnimationIntensity = 0.0;
+    secondAnimationIntensity = 0.0;
+    positionDelta = [0.0, 0.0, 0.0];
+    colorDelta = [0, 0, 0, 0];
+    constantAttenuation = 1.0;
+    linearAttenuation = 0.1;
+    quadraticAttenuation = 0.01;
+}
+
+# Geometries/Shapes
+Plane plane {
+  name = plane;
+  pointOnPlane = P(0.00, 0.00, 0.00);
+  normal = V(0.00, 1.00, 0.00);
+  transform = translate(0.000, -2.000, 0.000) * rotate(0.000, -0.000, 0.000) * scale(1.000, 1.000, 1.000);
+  firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+  secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+  otherAnimationInfo = ;
+  shadowColor = 0xFF000000;
+  shadowBias = 0.001;
+  isVisibleSpecial = true;
+  isVisible = true;
+  isShadowEnable = false;
+  isShadowOnly = false;
+  isReflective = true;
+  isRefractive = true;
+  material = CheckerboardMaterial checker {
+    color1 = 0xFFFFFFFF;
+    color2 = 0xFFFF0000;
+    size = 1.0;
+    ambientCoeff = 0.4;
+    diffuseCoeff = 0.7;
+    specularCoeff = 0.2;
+    shininess = 32.0;
+    specularColor = 0xFFFFFFFF;
+    reflectivity = 0.0;
+    ior = 1.0;
+    transparency = 0.0;
+    filterWidth = 0.1;
+  };
+}
+
+Cone cone {
+    name = cone;
+    radius = 1;
+    height = 3.0;
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+    transform = translate(-2.2, 2, 0) * rotate(180, 0, 0) * scale(1, 1, 1);
+    firstAnim_transform = translate(-3.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(-3.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    firstAnimMatrix = translate(-3, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    secondAnimMatrix = translate(-3, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    otherAnimationInfo = ve0fr;
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowOnly = false;
+    isShadowEnable = true;
+    isReflective = true;
+    isRefractive = true;
+    material = CeramicTile ceramic {
+        tileColor = 0xFFFFFFFF;
+        groutColor = 0xFF46ff22;
+        tileSize = 0.2;
+        groutWidth = 0.003;
+        tileRoughness = 0.05;
+        groutRoughness = 1.0;
+        tileSpecular = 1.0;
+        groutSpecular = 0.5;
+        fresnelIntensity = 0.0;
+        normalMicroFacet = 0.02;
+        reflectionSharpness = 0.98;
+        energyConservation = 1.0;
+        motifEnabled = true;
+        ambientCoeff = 0.2;
+        followObjectTransform = true;
+    };
+}
+
+Box box {
+    name = box;
+    width = 1.0;
+    height = 1.0;
+    depth = 1.0;
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+    transform = translate(0, 2, 0) * rotate(0, 40, 20) * scale(1, 1, 1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    firstAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    secondAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    otherAnimationInfo = ve0fr;
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowOnly = false;
+    isShadowEnable = true;
+    isReflective = true;
+    isRefractive = true;
+    material = Baklava baklava {
+        pastryColor = 0xFFFFDF00;
+        syrupColor = 0xFFD2B48C;
+        nutColor = 0xFF8B4513;
+        layers = 10.0;
+        syrupiness = 0.5;
+    };
+}
+
+Cylinder cylinder {
+    name = cylinder;
+    radius = 0.7;
+    height = 2.0;
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+    transform = translate(2.2, -1, 0) * rotate(0, 20, 4) * scale(1, 1, 1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    firstAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    secondAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    otherAnimationInfo = ve0fr;
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowOnly = false;
+    isShadowEnable = true;
+    isReflective = true;
+    isRefractive = true;
+    material = Generated generated {
+        color1 = 0xFFFFFFFF;
+        color2 = 0xFF000000;
+        ior = 1;
+        reflectivity = 0.09;
+        transparency = 0.0;
+        shininess = 32.0;
+        roughness = 0.5;
+        pattern = RINGS;
+        patternScale = 1.0;
+        patternFrequency = 1.0;
+        materialType = CARPET;
+        useFresnel = true;
+        fresnelF0 = 0.04;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.0;
+        diffuseCoeff = 1.0;
+        specularCoeff = 1.0;
+        advancedShading = false;
+        useImageOverlay = false;
+        imagePath = "textures/turkeyFlag.png";
+        imageWidth = 256;
+        imageHeight = 256;
+        imageUOffset = 0;
+        imageVOffset = 0;
+        useTextOverlay = false;
+        word = ;
+        textColor = 0xFFFFFFFF;
+        gradientColor = 0x00000000;
+        gradientType = horizontal;
+        fontFamily = Arial;
+        fontStyle = 1;
+        fontSize = 120;
+        textUOffset = 0;
+        textVOffset = 0;
+        #PATTERNS: SOLID, CHECKERBOARD, VERTICAL_GRADIENT, HORIZONTAL_GRADIENT, RADIAL_GRADIENT, WOOD_RINGS, MARBLE, BRICK, STRIPES, DOTS, NOISE, FRACTAL
+        #TYPES: PLASTIC, METAL, GLASS, SNOW_GLOBE, CARPET, WOOD, MARBLE, LEATHER, FABRIC, RUBBER, CUSTOM
+    };
+}
+
+Disc disc {
+    name = disc;
+    radius = 0.75;
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+    transform = translate(-0.6, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    firstAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    secondAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    otherAnimationInfo = ve0fr;
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowOnly = false;
+    isShadowEnable = true;
+    isReflective = true;
+    isRefractive = true;
+    material = Cini cini {
+        baseColor = 0xFFFFFFFF;
+        patternColor = 0xFF0090EE;
+        glossiness = 0.8;
+        patternScale = 1.0;
+        accentColor = 0xFFCC0033;
+    };
+}
+
+EmojiBillboard emojibillboard {
+    name = emojibillboard;
+    width = 4.0;
+    height = 4.0;
+    isRectangle = false;
+    imagePath = "textures/turkeyFlag.png";
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+    transform = translate(2, -0.7, -8) * rotate(0, 0, 0) * scale(1, 1, 1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    firstAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    secondAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    otherAnimationInfo = ve0fr;
+    isVisibleSpecial = false;
+    isVisible = true;
+    isShadowOnly = false;
+    isShadowEnable = true;
+    isReflective = true;
+    isRefractive = true;
+    material = TransparentPNG tpng {
+        imagePath = "[u+1F95D]";
+        billboardWidth = 2.0;
+        billboardHeight = 2.0;
+        uOffset = 0.0;
+        vOffset = 0.0;
+        uScale = 1.0;
+        vScale = 1.0;
+        smoothSampling = true;
+        isRepeatTexture = false;
+    };
+}
+
+Sphere sphere {
+    name = sphere;
+    radius = 0.75;
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+    transform = translate(2, 2.1, 0) * rotate(0, 0, 30) * scale(1, 1, 1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    firstAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    secondAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    otherAnimationInfo = ve0fr;
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowOnly = false;
+    isShadowEnable = true;
+    isReflective = true;
+    isRefractive = true;
+    material = TurkishTile ttile {
+        baseColor = 0xFFFF6347;
+        patternColor = 0xFF4682B4;
+        tileSize = 1.0;
+    };
+}
+
+Torus torus {
+    name = torus;
+    majorRadius = 0.4;
+    minorRadius = 0.1;
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+    transform = translate(-2.5, 2.8, 0) * rotate(0, 0, 30) * scale(1, 1, 1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    firstAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    secondAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    otherAnimationInfo = ve0fr;
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowOnly = false;
+    isShadowEnable = true;
+    isReflective = true;
+    isRefractive = true;
+    material = Amber amber {
+        baseColor = 0xFFFFB038;
+        ior = 1.0;
+        reflectivity = 0.2;
+        transparency = 0.2;
+        shininess = 64.0;
+        specularStrength = 0.5;
+        deepColor = 0xFFA83A00;
+        depthStrength = 0.6;
+        wrap = 0.3;
+        glow = 0.35;
+    };
+}
+
+TorusKnot torusknot {
+    name = torusknot;
+    R = 0.5;
+    r = 0.2;
+    p = 1;
+    q = 2;
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+    transform = translate(-1, 0, 2) * rotate(0, 0, 0) * scale(1, 1, 1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    firstAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    secondAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    otherAnimationInfo = ve0fr;
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowOnly = false;
+    isShadowEnable = true;
+    isReflective = true;
+    isRefractive = true;
+    material = LavaFlow lava {
+        hotColor = 0xFFFF4500;
+        coolColor = 0xFFFF8C00;
+        flowSpeed = 0.1;
+    };
+}
+
+Triangle triangle {
+    name = triangle;
+    v0 = P(-1,0,0);
+    v1 = P(1,0,0);
+    v2 = P(0,1,0);
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+    transform = translate(0, -1.0, 2) * rotate(0, 30, 0) * scale(1, 1, 1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+    firstAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    secondAnimMatrix = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    otherAnimationInfo = ve0fr;
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowOnly = false;
+    isShadowEnable = true;
+    isReflective = true;
+    isRefractive = true;
+    material = VikingMetal vmetal {
+        baseColor = 0xFFC0C0C0;
+        rustColor = 0xFF8B4513;
+        rustDensity = 0.3;
+        patternScale = 1.0;
+        hammerScale = 1.0;
+        bumpStrength = 1.0;
+        polish = 1.0;
+    };
+}
+
+IntersectionCSG intersectionCSG {
+    name = intersectionCSG;
+    left = Sphere sphere2 {
+            name = sphere2;
+            radius = 0.6;
+            transform = translate(-1.000, 2.500, 0.000) * rotate(0.000, 0.000, 0.000) * scale(1.000, 1.000, 1.000);
+            firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+            secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+            otherAnimationInfo = ;
+            shadowColor = 0xFFFFFFFF;
+            shadowBias = 0.0;
+            isVisibleSpecial = false;
+            isVisible = false;
+            isShadowEnable = false;
+            isShadowOnly = false;
+            isReflective = false;
+            isRefractive = false;
+            material = Baklava baklava2 {
+                pastryColor = 0xFFFFDF00;
+                syrupColor = 0xFFD2B48C;
+                nutColor = 0xFF8B4513;
+                layers = 10.0;
+                syrupiness = 0.5;
+            };
+    };
+    right = Sphere sphere3 {
+            name = sphere3;
+            radius = 0.6;
+            transform = translate(-0.4000, 2.500, 0.000) * rotate(0.000, 0.000, 0.000) * scale(1.000, 1.000, 1.000);
+            firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+            secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);
+            otherAnimationInfo = ;
+            shadowColor = 0xFFFFFFFF;
+            shadowBias = 0.0;
+            isVisibleSpecial = false;
+            isVisible = false;
+            isShadowEnable = false;
+            isShadowOnly = false;
+            isReflective = false;
+            isRefractive = false;
+            material = WoodGrain wood {
+                woodColor = 0xFF8B4513;
+            };
+    };
+
+    transform = translate(-0.50, 0, 0) * rotate(0, 20, 0) * scale(1, 1, 1);
+    firstAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);///
+    secondAnim_transform = translate(0.00, 0.00, 0.00) * rotate(0.00, -0.00, 0.00) * scale(1.00, 1.00, 1.00);///
+    firstAnimMatrix = translate(0.000, 0.000, 0.000) * rotate(0.000, 0.000, 0.000) * scale(1.000, 1.000, 1.000);
+    secondAnimMatrix = translate(0.000, 0.000, 0.000) * rotate(0.000, 0.000, 0.000) * scale(1.000, 1.000, 1.000);
+    otherAnimationInfo = ve0fr,ve0fr;
+
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+    isVisibleSpecial = true;
+    isVisible = true;
+    isShadowEnable = true;
+    isShadowOnly = false;
+    isReflective = true;
+    isRefractive = true;
+}
+
+# Overlays
+
+-END-

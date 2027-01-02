@@ -1,0 +1,99 @@
+TUBE SHAPE - QUICK GUIDE
+========================
+
+A Tube is a round, solid pipe that follows a path. The radius can change along
+the path. Use it for handles, spouts, rods, ropes, snakes, rings and springs.
+
+
+1. PARAMETERS
+-------------
+points   Path as x, y, z triples:  [x1, y1, z1, x2, y2, z2, ...]
+         At least 2 points (6 numbers). Extra numbers that do not complete a
+         triple are ignored. With fewer than 2 points a short vertical tube
+         is created instead.
+
+radii    One or more radius values, spread evenly from the first point to the
+         last one (by point order, not by real length):
+           [0.1]             same thickness everywhere
+           [0.25, 0.08]      gets thinner
+           [0.1, 0.3, 0.1]   thick in the middle
+         The count does not have to match the number of points.
+         Minimum value is 0.001. Negative values are used as positive.
+
+smooth   true  = smooth curve through all points (needs at least 3 points)
+         false = straight pieces with round joints
+
+IMPORTANT: write each array on ONE line. The scene parser reads line by line.
+
+The common shape keys (name, transform, animation, shadow and visibility
+flags, material) work as in the other shapes.
+
+
+2. FULL BLOCK
+-------------
+The easiest way: Add > Shape > Tube, then edit points, radii and smooth.
+The template is a cup handle:
+
+    name = tube;
+    points = [0.0, 0.5, 0.0, 0.55, 0.45, 0.0, 0.65, 0.0, 0.0, 0.45, -0.4, 0.0, 0.0, -0.45, 0.0];
+    radii = [0.1];
+    smooth = true;
+    shadowColor = 0xFF000000;
+    shadowBias = 0.001;
+    transform = translate(0, 0, 0) * rotate(0, 0, 0) * scale(1, 1, 1);
+    ...
+
+
+3. EXAMPLES (points, radii, smooth)
+-----------------------------------
+Straight rod
+    points = [-1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
+    radii = [0.1];
+    smooth = false;
+
+L shaped pipe
+    points = [-1.0, 1.0, 0.0, -1.0, 0.0, 0.0, 0.5, 0.0, 0.0];
+    radii = [0.15];
+    smooth = false;
+
+Teapot spout
+    points = [-0.8, 0.55, 0.0, -1.35, 0.7, 0.0, -1.55, 1.15, 0.0, -1.9, 1.6, 0.0];
+    radii = [0.24, 0.17, 0.1, 0.08];
+    smooth = true;
+
+Teapot handle
+    points = [0.7, 1.3, 0.0, 1.45, 1.45, 0.0, 1.75, 0.95, 0.0, 1.4, 0.45, 0.0, 0.85, 0.4, 0.0];
+    radii = [0.11];
+    smooth = true;
+
+Snake
+    points = [-2.0, 0.1, 0.0, -1.1, 0.1, 0.5, -0.2, 0.1, 0.0, 0.7, 0.1, 0.5, 1.6, 0.1, 0.0];
+    radii = [0.03, 0.1, 0.1, 0.1, 0.13];
+    smooth = true;
+
+Ring (the first point is repeated at the end)
+    points = [1.0, 0.0, 0.0, 0.707, 0.0, 0.707, 0.0, 0.0, 1.0, -0.707, 0.0, 0.707, -1.0, 0.0, 0.0, -0.707, 0.0, -0.707, 0.0, 0.0, -1.0, 0.707, 0.0, -0.707, 1.0, 0.0, 0.0];
+    radii = [0.12];
+    smooth = true;
+
+Spring (two turns)
+    points = [0.5, 0.0, 0.0, 0.0, 0.1, 0.5, -0.5, 0.2, 0.0, 0.0, 0.3, -0.5, 0.5, 0.4, 0.0, 0.0, 0.5, 0.5, -0.5, 0.6, 0.0, 0.0, 0.7, -0.5, 0.5, 0.8, 0.0];
+    radii = [0.07];
+    smooth = true;
+
+
+4. TIPS
+-------
+- Points are in local coordinates. Move or rotate the whole tube with
+  transform. A non-uniform scale makes the cross section oval.
+- Keep points fairly evenly spaced, this gives a nicer smooth curve.
+- Keep the radius smaller than the radius of the bends, otherwise the tube
+  folds into itself and the bend looks lumpy.
+- To join a handle or spout to a body, start and end the path slightly
+  INSIDE the body so no gap is visible.
+- The ends are always round.
+- Hollow pipe: use DifferenceCSG with a thinner Tube on the same path. Make
+  the inner path a little longer so that both ends open.
+- A ring needs the first point repeated at the end and at least 4 points.
+- Speed: fewer points render faster. This matters most for long paths such
+  as the ring and the spring.

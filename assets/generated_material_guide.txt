@@ -1,0 +1,1633 @@
+================================================================================
+GeneratedMaterial: Procedural, Physical, Image-Overlay & Text-Overlay Guide
+================================================================================
+
+Overview & Capabilities
+-----------------------
+1) MaterialType.java      -> 23 physical material presets with case-insensitive fromString()
+2) PatternType.java       -> 20 procedural patterns with case-insensitive fromString()
+3) GeneratedMaterial.java -> Unified procedural + physical engine with spherical Image Overlay
+                             (PNG textures and Unicode emoji specs like [u+1f1f9][u+1f1f7])
+                             and spherical Text Overlay
+4) Utilities.java         -> Parser support for lighting multipliers and image/text overlay blocks
+5) SceneParser.java       -> Safe render cancellation when maxRecursionDepth or ssGridCount
+                             exceeds configured limits
+
+Backward Compatibility:
+Existing scene files remain compatible. When omitted, advancedShading defaults to false,
+lighting multipliers (ambientCoeff, diffuseCoeff, specularCoeff) default to 1.0, and both
+useImageOverlay and useTextOverlay default to false. Scenes written in the older flat
+overlay format (one image and/or one text, without brackets) still load.
+
+
+--------------------------------------------------------------------------------
+1. Key Features & Parameters
+--------------------------------------------------------------------------------
+- Advanced Shading Engine (advancedShading):
+  Set "advancedShading = true;" to enable physical MaterialType presets, roughness-
+  driven specular highlights, smooth Fresnel rim lighting, 3D value/fBm noise,
+  procedural normal perturbation (useNormalMap), and cavity darkening (useDisplacement).
+
+- Overlay Block Syntax:
+  Each overlay is written in its own bracketed block, after the material parameters:
+        # IMAGE OVERLAY BLOCK-01
+        [
+            useImageOverlay = true;
+            imagePath = "textures/turkeyFlag.png";
+        ];
+  A material can hold any number of image and text blocks, or none. Comment lines are
+  optional. A parameter omitted in a block takes its default value; it is not inherited
+  from the previous block.
+
+- Spherical Image & Emoji Overlay (optional):
+    * useImageOverlay : true enables image projection (default false)
+    * imagePath       : relative path or emoji spec, e.g. "[u+1f1f9][u+1f1f7]"
+    * imageWidth      : projected image width in texture pixels (default 256)
+    * imageHeight     : projected image height in texture pixels (default 256)
+    * imageUOffset    : horizontal offset in texture pixels (default 0)
+    * imageVOffset    : vertical offset in texture pixels (default 0, positive moves down)
+
+- Spherical Text Overlay (optional):
+    * useTextOverlay  : true enables the text (default false)
+    * word            : text to write
+    * textColor       : ARGB text color, start color when a gradient is used
+    * gradientColor   : ARGB gradient end color, 0x00000000 disables the gradient
+    * gradientType    : horizontal, vertical or radial
+    * fontFamily      : font name resolved by OurFontFactory
+    * fontStyle       : 0 = normal, 1 = bold, 2 = italic, 3 = bold italic
+    * fontSize        : size in texture pixels (default 120)
+    * textUOffset     : horizontal offset in texture pixels (default 0)
+    * textVOffset     : vertical offset in texture pixels (default 0, positive moves down)
+
+- Layer Order:
+  All text blocks are above all image blocks, and both are above the procedural pattern
+  with shading. Among blocks of the same kind, a later block is drawn over an earlier one.
+  Overlay pixels keep their own colors and are not affected by lighting.
+
+- Lighting Multipliers (balancing dark surfaces):
+    * ambientCoeff  : ambient light multiplier (1.5 - 2.5 brightens shadowed areas)
+    * diffuseCoeff  : diffuse light multiplier
+    * specularCoeff : specular highlight intensity multiplier
+
+- Case-Insensitive Resolution:
+  Both materialType and pattern accept uppercase, lowercase, or mixed-case strings
+  (e.g., "GLASS", "glass", "Brushed_Metal", "HEXAGON", "voronoi").
+
+- PatternType Library (20 patterns):
+  SOLID, CHECKERBOARD, VERTICAL_GRADIENT, HORIZONTAL_GRADIENT, RADIAL_GRADIENT,
+  WOOD_RINGS, MARBLE, BRICK, STRIPES, DOTS, NOISE, FRACTAL, HEXAGON, VORONOI,
+  CAMOUFLAGE, WAVES, GRID, ZEBRA, GRANITE, SPIRAL
+
+- MaterialType Library (23 types):
+  PLASTIC, METAL, GLASS, SNOW_GLOBE, CARPET, WOOD, MARBLE, LEATHER, FABRIC, RUBBER,
+  GOLD, COPPER, CHROME, BRUSHED_METAL, CERAMIC, STONE, VELVET, SILK, WAX, JADE, ICE,
+  EMISSIVE, CUSTOM
+
+
+--------------------------------------------------------------------------------
+2. Ready-to-Use Material Presets (Complete Scene Block Format)
+--------------------------------------------------------------------------------
+Copy and paste any block below directly inside a shape definition in your scene (.txt)
+file. Overlay parameters appear only in the presets that use them.
+
+
+### PRESET 1: Clear Glass (Berrak Cam)
+Overlay: none
+
+material = GeneratedMaterial clearglass {
+        color1 = 0xFFE8F4FF;
+        color2 = 0xFFFFFFFF;
+        ior = 1.5;
+        reflectivity = 0.18;
+        transparency = 0.85;
+        shininess = 300.0;
+        roughness = 0.0;
+        pattern = SOLID;
+        patternScale = 1.0;
+        patternFrequency = 1.0;
+        materialType = GLASS;
+        useFresnel = true;
+        fresnelF0 = 0.04;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.0;
+        diffuseCoeff = 1.0;
+        specularCoeff = 1.0;
+        planarOverlay = false;
+        planeWidth = 0;
+        planeHeight = 0;
+        planarAxis = XY; //xy for disc/emojibillboard, xz for plane
+        advancedShading = true;
+    };
+
+
+### PRESET 2: Frosted Glass (Buzlu Cam)
+Overlay: none
+
+material = GeneratedMaterial frostedglass {
+        color1 = 0xFFE8F4FF;
+        color2 = 0xFFFFFFFF;
+        ior = 1.5;
+        reflectivity = 0.10;
+        transparency = 0.65;
+        shininess = 60.0;
+        roughness = 0.6;
+        pattern = SOLID;
+        patternScale = 1.0;
+        patternFrequency = 1.0;
+        materialType = GLASS;
+        useFresnel = true;
+        fresnelF0 = 0.04;
+        useNormalMap = true;
+        useDisplacement = false;
+        displacementScale = 0.15;
+        ambientCoeff = 1.2;
+        diffuseCoeff = 1.0;
+        specularCoeff = 0.9;
+        planarOverlay = false;
+        planeWidth = 0;
+        planeHeight = 0;
+        advancedShading = true;
+    };
+
+
+### PRESET 3: Translucent Brick Glass with Flag Emoji (Bayrak Emojili Tuğla Desenli Cam)
+Overlay: 2 images
+
+material = GeneratedMaterial flagbrickglass {
+        color1 = 0xFFD0E4F5;
+        color2 = 0xFFFFFFFF;
+        ior = 1.45;
+        reflectivity = 0.12;
+        transparency = 0.60;
+        shininess = 280.0;
+        roughness = 0.05;
+        pattern = BRICK;
+        patternScale = 1.2;
+        patternFrequency = 1.0;
+        materialType = GLASS;
+        useFresnel = true;
+        fresnelF0 = 0.04;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.3;
+        diffuseCoeff = 1.0;
+        specularCoeff = 1.1;
+        planarOverlay = false;
+        planeWidth = 0;
+        planeHeight = 0;
+        advancedShading = true;
+        smoothSampling = true;
+        overlayLighting = true;
+        # IMAGE OVERLAY BLOCK-01
+        [
+            useImageOverlay = true;
+            imagePath = "[u+1f1f9][u+1f1f7]";
+            imageWidth = 260;
+            imageHeight = 260;
+            imageUOffset = -256;
+            imageVOffset = 0;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+        # IMAGE OVERLAY BLOCK-02
+        [
+            useImageOverlay = true;
+            imagePath = "[u+2b50]";
+            imageWidth = 100;
+            imageHeight = 100;
+            imageUOffset = -256;
+            imageVOffset = -190;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+    };
+
+
+### PRESET 4: Snow Globe with Custom Emblem (Özel Amblemli Kar Küresi)
+Overlay: image
+
+material = GeneratedMaterial snowglobe {
+        color1 = 0xFFE3F2FD;
+        color2 = 0xFFBBDEFB;
+        ior = 1.33;
+        reflectivity = 0.15;
+        transparency = 0.70;
+        shininess = 220.0;
+        roughness = 0.08;
+        pattern = DOTS;
+        patternScale = 3.0;
+        patternFrequency = 1.0;
+        materialType = SNOW_GLOBE;
+        useFresnel = true;
+        fresnelF0 = 0.03;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.4;
+        diffuseCoeff = 1.0;
+        specularCoeff = 1.1;
+        advancedShading = true;
+        smoothSampling = true;
+        overlayLighting = true;
+        # IMAGE OVERLAY BLOCK-01
+        [
+            useImageOverlay = true;
+            imagePath = "textures/turkeyFlag.png";
+            imageWidth = 240;
+            imageHeight = 240;
+            imageUOffset = -256;
+            imageVOffset = 0;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+    };
+
+
+### PRESET 5: Polished Gold (Parlak Altın)
+Overlay: 2 texts
+
+material = GeneratedMaterial polishedgold {
+        color1 = 0xFFD4AF37;
+        color2 = 0xFFFFE57F;
+        ior = 1.0;
+        reflectivity = 0.45;
+        transparency = 0.0;
+        shininess = 140.0;
+        roughness = 0.15;
+        pattern = SOLID;
+        patternScale = 1.0;
+        patternFrequency = 1.0;
+        materialType = GOLD;
+        useFresnel = true;
+        fresnelF0 = 0.85;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.3;
+        diffuseCoeff = 1.1;
+        specularCoeff = 1.2;
+        advancedShading = true;
+        # TEXT OVERLAY BLOCK-01
+        [
+            useTextOverlay = true;
+            word = GOLD;
+            textColor = 0xFF4E342E;
+            gradientColor = 0x00000000;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 130;
+            textUOffset = -256;
+            textVOffset = 0;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+        # TEXT OVERLAY BLOCK-02
+        [
+            useTextOverlay = true;
+            word = 24K;
+            textColor = 0xFF4E342E;
+            gradientColor = 0x00000000;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 70;
+            textUOffset = -256;
+            textVOffset = 130;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+    };
+
+
+### PRESET 6: Mirror Chrome (Ayna Krom)
+Overlay: none
+
+material = GeneratedMaterial mirrorchrome {
+        color1 = 0xFFE0E4E8;
+        color2 = 0xFFB0B8C0;
+        ior = 1.0;
+        reflectivity = 0.75;
+        transparency = 0.0;
+        shininess = 260.0;
+        roughness = 0.05;
+        pattern = SOLID;
+        patternScale = 1.0;
+        patternFrequency = 1.0;
+        materialType = CHROME;
+        useFresnel = true;
+        fresnelF0 = 0.90;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.2;
+        diffuseCoeff = 1.0;
+        specularCoeff = 1.4;
+        advancedShading = true;
+    };
+
+
+### PRESET 7: Brushed Steel (Fırçalanmış Çelik)
+Overlay: none
+
+material = GeneratedMaterial brushedsteel {
+        color1 = 0xFFC0C4CC;
+        color2 = 0xFF8E949E;
+        ior = 1.0;
+        reflectivity = 0.30;
+        transparency = 0.0;
+        shininess = 45.0;
+        roughness = 0.45;
+        pattern = SOLID;
+        patternScale = 2.0;
+        patternFrequency = 1.0;
+        materialType = BRUSHED_METAL;
+        useFresnel = true;
+        fresnelF0 = 0.75;
+        useNormalMap = true;
+        useDisplacement = false;
+        displacementScale = 0.18;
+        ambientCoeff = 1.25;
+        diffuseCoeff = 1.1;
+        specularCoeff = 1.0;
+        advancedShading = true;
+    };
+
+
+### PRESET 8: Aged Copper (Eskitilmiş Bakır)
+Overlay: none
+
+material = GeneratedMaterial agedcopper {
+        color1 = 0xFFB87333;
+        color2 = 0xFF5C3A21;
+        ior = 1.0;
+        reflectivity = 0.35;
+        transparency = 0.0;
+        shininess = 90.0;
+        roughness = 0.25;
+        pattern = NOISE;
+        patternScale = 2.5;
+        patternFrequency = 1.0;
+        materialType = COPPER;
+        useFresnel = true;
+        fresnelF0 = 0.80;
+        useNormalMap = true;
+        useDisplacement = true;
+        displacementScale = 0.15;
+        ambientCoeff = 1.35;
+        diffuseCoeff = 1.15;
+        specularCoeff = 1.1;
+        advancedShading = true;
+    };
+
+
+### PRESET 9: Polished Marble (Cilalı Mermer)
+Overlay: text
+
+material = GeneratedMaterial marble {
+        color1 = 0xFF2E2E2E;
+        color2 = 0xFFF4F4F4;
+        ior = 1.0;
+        reflectivity = 0.15;
+        transparency = 0.0;
+        shininess = 95.0;
+        roughness = 0.12;
+        pattern = MARBLE;
+        patternScale = 1.0;
+        patternFrequency = 1.0;
+        materialType = MARBLE;
+        useFresnel = false;
+        fresnelF0 = 0.04;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.1;
+        diffuseCoeff = 1.0;
+        specularCoeff = 1.0;
+        advancedShading = true;
+        # TEXT OVERLAY BLOCK-01
+        [
+            useTextOverlay = true;
+            word = Marble;
+            textColor = 0xFFB8860B;
+            gradientColor = 0x00000000;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 3;
+            fontSize = 120;
+            textUOffset = -256;
+            textVOffset = 0;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+    };
+
+
+### PRESET 10: Natural Wood Rings (Doğal Ahşap)
+Overlay: text
+
+material = GeneratedMaterial naturalwood {
+        color1 = 0xFF8B5A2B;
+        color2 = 0xFF3E2410;
+        ior = 1.0;
+        reflectivity = 0.05;
+        transparency = 0.0;
+        shininess = 32.0;
+        roughness = 0.35;
+        pattern = WOOD_RINGS;
+        patternScale = 1.0;
+        patternFrequency = 1.0;
+        materialType = WOOD;
+        useFresnel = false;
+        fresnelF0 = 0.04;
+        useNormalMap = true;
+        useDisplacement = false;
+        displacementScale = 0.12;
+        ambientCoeff = 1.25;
+        diffuseCoeff = 1.05;
+        specularCoeff = 0.9;
+        advancedShading = true;
+        # TEXT OVERLAY BLOCK-01
+        [
+            useTextOverlay = true;
+            word = Wood;
+            textColor = 0xFFFFE0B2;
+            gradientColor = 0x00000000;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 120;
+            textUOffset = -256;
+            textVOffset = 0;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+    };
+
+
+### PRESET 11: Hexagonal Ceramic Tile (Altıgen Petek Seramik)
+Overlay: image
+
+material = GeneratedMaterial hextile {
+        color1 = 0xFF1E88E5;
+        color2 = 0xFFECEFF1;
+        ior = 1.0;
+        reflectivity = 0.12;
+        transparency = 0.0;
+        shininess = 110.0;
+        roughness = 0.10;
+        pattern = HEXAGON;
+        patternScale = 2.0;
+        patternFrequency = 1.0;
+        materialType = CERAMIC;
+        useFresnel = true;
+        fresnelF0 = 0.05;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.1;
+        diffuseCoeff = 1.0;
+        specularCoeff = 1.1;
+        advancedShading = true;
+        smoothSampling = true;
+        overlayLighting = true;
+        # IMAGE OVERLAY BLOCK-01
+        [
+            useImageOverlay = true;
+            imagePath = "[u+1f337]";
+            imageWidth = 220;
+            imageHeight = 220;
+            imageUOffset = -256;
+            imageVOffset = 0;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+    };
+
+
+### PRESET 12: Rough Granite Stone (Granit Taş Yüzey)
+Overlay: none
+
+material = GeneratedMaterial granite {
+        color1 = 0xFF7D7F82;
+        color2 = 0xFF383A3D;
+        ior = 1.0;
+        reflectivity = 0.0;
+        transparency = 0.0;
+        shininess = 10.0;
+        roughness = 0.85;
+        pattern = GRANITE;
+        patternScale = 1.5;
+        patternFrequency = 1.0;
+        materialType = STONE;
+        useFresnel = false;
+        fresnelF0 = 0.04;
+        useNormalMap = true;
+        useDisplacement = true;
+        displacementScale = 0.25;
+        ambientCoeff = 1.2;
+        diffuseCoeff = 1.05;
+        specularCoeff = 0.8;
+        advancedShading = true;
+    };
+
+
+### PRESET 13: Red Brick Wall (Kırmızı Tuğla Duvar)
+Overlay: text
+
+material = GeneratedMaterial redbrick {
+        color1 = 0xFFA0422C;
+        color2 = 0xFFD8D0C0;
+        ior = 1.0;
+        reflectivity = 0.0;
+        transparency = 0.0;
+        shininess = 8.0;
+        roughness = 0.90;
+        pattern = BRICK;
+        patternScale = 1.0;
+        patternFrequency = 1.0;
+        materialType = STONE;
+        useFresnel = false;
+        fresnelF0 = 0.04;
+        useNormalMap = true;
+        useDisplacement = true;
+        displacementScale = 0.22;
+        ambientCoeff = 1.15;
+        diffuseCoeff = 1.05;
+        specularCoeff = 0.6;
+        advancedShading = true;
+        # TEXT OVERLAY BLOCK-01
+        [
+            useTextOverlay = true;
+            word = BRICK;
+            textColor = 0xFFFFFFFF;
+            gradientColor = 0x00000000;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 130;
+            textUOffset = -256;
+            textVOffset = 0;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+    };
+
+
+### PRESET 14: Royal Purple Velvet (Kraliyet Kadifesi)
+Overlay: text
+
+material = GeneratedMaterial velvet {
+        color1 = 0xFF7B1FA2;
+        color2 = 0xFF4A148C;
+        ior = 1.0;
+        reflectivity = 0.0;
+        transparency = 0.0;
+        shininess = 12.0;
+        roughness = 0.90;
+        pattern = SOLID;
+        patternScale = 1.0;
+        patternFrequency = 1.0;
+        materialType = VELVET;
+        useFresnel = true;
+        fresnelF0 = 0.08;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.3;
+        diffuseCoeff = 1.1;
+        specularCoeff = 0.5;
+        advancedShading = true;
+        # TEXT OVERLAY BLOCK-01
+        [
+            useTextOverlay = true;
+            word = Royal;
+            textColor = 0xFFFFD700;
+            gradientColor = 0xFFFFF8E1;
+            gradientType = vertical;
+            fontFamily = Arial;
+            fontStyle = 3;
+            fontSize = 130;
+            textUOffset = -256;
+            textVOffset = 0;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+    };
+
+
+### PRESET 15: Crimson Shimmering Silk (Kızıl Parlak İpek)
+Overlay: none
+
+material = GeneratedMaterial silk {
+        color1 = 0xFFC62828;
+        color2 = 0xFFFF8A80;
+        ior = 1.0;
+        reflectivity = 0.08;
+        transparency = 0.0;
+        shininess = 55.0;
+        roughness = 0.30;
+        pattern = WAVES;
+        patternScale = 2.0;
+        patternFrequency = 1.2;
+        materialType = SILK;
+        useFresnel = true;
+        fresnelF0 = 0.06;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.25;
+        diffuseCoeff = 1.1;
+        specularCoeff = 1.0;
+        advancedShading = true;
+    };
+
+
+### PRESET 16: Stitched Saddle Leather (Tabaklanmış Deri)
+Overlay: none
+
+material = GeneratedMaterial leather {
+        color1 = 0xFF6D4C41;
+        color2 = 0xFF3E2723;
+        ior = 1.0;
+        reflectivity = 0.04;
+        transparency = 0.0;
+        shininess = 28.0;
+        roughness = 0.55;
+        pattern = VORONOI;
+        patternScale = 4.0;
+        patternFrequency = 1.0;
+        materialType = LEATHER;
+        useFresnel = false;
+        fresnelF0 = 0.04;
+        useNormalMap = true;
+        useDisplacement = false;
+        displacementScale = 0.14;
+        ambientCoeff = 1.25;
+        diffuseCoeff = 1.05;
+        specularCoeff = 0.85;
+        advancedShading = true;
+    };
+
+
+### PRESET 17: Woven Oriental Carpet (Dokuma Halı Deseni)
+Overlay: image
+
+material = GeneratedMaterial carpet {
+        color1 = 0xFFB71C1C;
+        color2 = 0xFFFFD54F;
+        ior = 1.0;
+        reflectivity = 0.0;
+        transparency = 0.0;
+        shininess = 6.0;
+        roughness = 0.95;
+        pattern = GRID;
+        patternScale = 3.5;
+        patternFrequency = 1.0;
+        materialType = CARPET;
+        useFresnel = true;
+        fresnelF0 = 0.05;
+        useNormalMap = true;
+        useDisplacement = true;
+        displacementScale = 0.18;
+        ambientCoeff = 1.3;
+        diffuseCoeff = 1.1;
+        specularCoeff = 0.4;
+        advancedShading = true;
+        smoothSampling = true;
+        overlayLighting = true;
+        # IMAGE OVERLAY BLOCK-01
+        [
+            useImageOverlay = true;
+            imagePath = "[u+2b50]";
+            imageWidth = 220;
+            imageHeight = 220;
+            imageUOffset = -256;
+            imageVOffset = 0;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+    };
+
+
+### PRESET 18: Camouflage Fabric (Kamuflaj Kumaş)
+Overlay: none
+
+material = GeneratedMaterial camouflage {
+        color1 = 0xFF4B5320;
+        color2 = 0xFF8F9779;
+        ior = 1.0;
+        reflectivity = 0.0;
+        transparency = 0.0;
+        shininess = 10.0;
+        roughness = 0.92;
+        pattern = CAMOUFLAGE;
+        patternScale = 1.8;
+        patternFrequency = 1.0;
+        materialType = FABRIC;
+        useFresnel = true;
+        fresnelF0 = 0.04;
+        useNormalMap = true;
+        useDisplacement = false;
+        displacementScale = 0.10;
+        ambientCoeff = 1.25;
+        diffuseCoeff = 1.05;
+        specularCoeff = 0.5;
+        advancedShading = true;
+    };
+
+
+### PRESET 19: Matte Industrial Rubber (Mat Kauçuk)
+Overlay: none
+
+material = GeneratedMaterial rubber {
+        color1 = 0xFF263238;
+        color2 = 0xFF455A64;
+        ior = 1.0;
+        reflectivity = 0.02;
+        transparency = 0.0;
+        shininess = 15.0;
+        roughness = 0.78;
+        pattern = ZEBRA;
+        patternScale = 2.0;
+        patternFrequency = 1.0;
+        materialType = RUBBER;
+        useFresnel = false;
+        fresnelF0 = 0.04;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.3;
+        diffuseCoeff = 1.05;
+        specularCoeff = 0.6;
+        advancedShading = true;
+    };
+
+
+### PRESET 20: Warm Honey Beeswax (Balmumu)
+Overlay: image
+
+material = GeneratedMaterial beeswax {
+        color1 = 0xFFFFB300;
+        color2 = 0xFFFFE082;
+        ior = 1.44;
+        reflectivity = 0.06;
+        transparency = 0.25;
+        shininess = 35.0;
+        roughness = 0.45;
+        pattern = VERTICAL_GRADIENT;
+        patternScale = 1.0;
+        patternFrequency = 1.0;
+        materialType = WAX;
+        useFresnel = true;
+        fresnelF0 = 0.04;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.4;
+        diffuseCoeff = 1.05;
+        specularCoeff = 0.8;
+        advancedShading = true;
+        smoothSampling = false;
+        overlayLighting = false;
+        # IMAGE OVERLAY BLOCK-01
+        [
+            useImageOverlay = true;
+            imagePath = "[u+1f41d]";
+            imageWidth = 220;
+            imageHeight = 220;
+            imageUOffset = -256;
+            imageVOffset = 0;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+    };
+
+
+### PRESET 21: Imperial Green Jade (Yeşim Taşı)
+Overlay: none
+
+material = GeneratedMaterial jade {
+        color1 = 0xFF2E8B57;
+        color2 = 0xFF98FB98;
+        ior = 1.55;
+        reflectivity = 0.12;
+        transparency = 0.15;
+        shininess = 80.0;
+        roughness = 0.20;
+        pattern = FRACTAL;
+        patternScale = 1.2;
+        patternFrequency = 1.0;
+        materialType = JADE;
+        useFresnel = true;
+        fresnelF0 = 0.05;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.35;
+        diffuseCoeff = 1.1;
+        specularCoeff = 1.0;
+        advancedShading = true;
+    };
+
+
+### PRESET 22: Glacial Blue Ice (Buzul Buzu)
+Overlay: none
+
+material = GeneratedMaterial ice {
+        color1 = 0xFF80DEEA;
+        color2 = 0xFFE0F7FA;
+        ior = 1.31;
+        reflectivity = 0.16;
+        transparency = 0.65;
+        shininess = 180.0;
+        roughness = 0.18;
+        pattern = FRACTAL;
+        patternScale = 2.2;
+        patternFrequency = 1.0;
+        materialType = ICE;
+        useFresnel = true;
+        fresnelF0 = 0.03;
+        useNormalMap = true;
+        useDisplacement = false;
+        displacementScale = 0.12;
+        ambientCoeff = 1.3;
+        diffuseCoeff = 1.05;
+        specularCoeff = 1.2;
+        advancedShading = true;
+    };
+
+
+### PRESET 23: Glowing Neon Spiral (Işıldayan Neon Sarmal)
+Overlay: image + text
+
+material = GeneratedMaterial neon {
+        color1 = 0xFF00E5FF;
+        color2 = 0xFF1A237E;
+        ior = 1.0;
+        reflectivity = 0.0;
+        transparency = 0.0;
+        shininess = 20.0;
+        roughness = 0.50;
+        pattern = SPIRAL;
+        patternScale = 1.5;
+        patternFrequency = 1.0;
+        materialType = EMISSIVE;
+        useFresnel = false;
+        fresnelF0 = 0.04;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.4;
+        diffuseCoeff = 1.0;
+        specularCoeff = 0.5;
+        advancedShading = true;
+        smoothSampling = true;
+        overlayLighting = true;
+        # IMAGE OVERLAY BLOCK-01
+        [
+            useImageOverlay = true;
+            imagePath = "[u+2728]";
+            imageWidth = 120;
+            imageHeight = 120;
+            imageUOffset = -256;
+            imageVOffset = -170;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+        # TEXT OVERLAY BLOCK-01
+        [
+            useTextOverlay = true;
+            word = NEON;
+            textColor = 0xFFFFFFFF;
+            gradientColor = 0xFFFF4081;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 150;
+            textUOffset = -256;
+            textVOffset = 0;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+    };
+
+
+### PRESET 24: Glossy Checkerboard Plastic with Heart Emoji (Kalp Emojili Dama Tahtası Plastik)
+Overlay: image
+
+material = GeneratedMaterial heartplastic {
+        color1 = 0xFFFF1744;
+        color2 = 0xFFFFFFFF;
+        ior = 1.0;
+        reflectivity = 0.10;
+        transparency = 0.0;
+        shininess = 90.0;
+        roughness = 0.15;
+        pattern = CHECKERBOARD;
+        patternScale = 2.0;
+        patternFrequency = 1.0;
+        materialType = PLASTIC;
+        useFresnel = true;
+        fresnelF0 = 0.04;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.2;
+        diffuseCoeff = 1.0;
+        specularCoeff = 1.1;
+        advancedShading = true;
+        smoothSampling = true;
+        overlayLighting = true;
+        # IMAGE OVERLAY BLOCK-01
+        [
+            useImageOverlay = true;
+            imagePath = "[u+2764]";
+            imageWidth = 220;
+            imageHeight = 220;
+            imageUOffset = -256;
+            imageVOffset = 0;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+    };
+
+
+### PRESET 25: Walnut Name Plate (Ceviz İsim Levhası)
+Overlay: 2 texts
+
+material = GeneratedMaterial nameplate {
+        color1 = 0xFF6B4226;
+        color2 = 0xFF2F1B0E;
+        ior = 1.0;
+        reflectivity = 0.08;
+        transparency = 0.0;
+        shininess = 48.0;
+        roughness = 0.30;
+        pattern = WOOD_RINGS;
+        patternScale = 1.0;
+        patternFrequency = 1.0;
+        materialType = WOOD;
+        useFresnel = false;
+        fresnelF0 = 0.04;
+        useNormalMap = true;
+        useDisplacement = false;
+        displacementScale = 0.10;
+        ambientCoeff = 1.35;
+        diffuseCoeff = 1.10;
+        specularCoeff = 0.9;
+        advancedShading = true;
+        # TEXT OVERLAY BLOCK-01
+        [
+            useTextOverlay = true;
+            word = Murat;
+            textColor = 0xFFFFE0B2;
+            gradientColor = 0x00000000;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 3;
+            fontSize = 120;
+            textUOffset = -256;
+            textVOffset = 0;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+        # TEXT OVERLAY BLOCK-02
+        [
+            useTextOverlay = true;
+            word = elenaRT;
+            textColor = 0xFFFFCC80;
+            gradientColor = 0x00000000;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 60;
+            textUOffset = -256;
+            textVOffset = 130;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+    };
+
+
+### PRESET 26: Cobalt Iznik Style Tile (Kobalt İznik Tarzı Çini)
+Overlay: image + text
+
+material = GeneratedMaterial iznik {
+        color1 = 0xFFF5F7FA;
+        color2 = 0xFF1565C0;
+        ior = 1.0;
+        reflectivity = 0.14;
+        transparency = 0.0;
+        shininess = 140.0;
+        roughness = 0.08;
+        pattern = GRID;
+        patternScale = 2.0;
+        patternFrequency = 1.0;
+        materialType = CERAMIC;
+        useFresnel = true;
+        fresnelF0 = 0.05;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.15;
+        diffuseCoeff = 1.0;
+        specularCoeff = 1.1;
+        advancedShading = true;
+        smoothSampling = true;
+        overlayLighting = true;
+        # IMAGE OVERLAY BLOCK-01
+        [
+            useImageOverlay = true;
+            imagePath = "[u+1f337]";
+            imageWidth = 200;
+            imageHeight = 200;
+            imageUOffset = -256;
+            imageVOffset = -50;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+        # TEXT OVERLAY BLOCK-01
+        [
+            useTextOverlay = true;
+            word = İznik;
+            textColor = 0xFF0D47A1;
+            gradientColor = 0x00000000;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 90;
+            textUOffset = -256;
+            textVOffset = 130;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+    };
+
+
+### PRESET 27: Turkish Tea Glass (Çay Bardağı Camı)
+Overlay: 2 images + 2 texts
+
+material = GeneratedMaterial teaglass {
+        color1 = 0xFFFFF3E0;
+        color2 = 0xFFFFCC80;
+        ior = 1.5;
+        reflectivity = 0.15;
+        transparency = 0.75;
+        shininess = 280.0;
+        roughness = 0.02;
+        pattern = SOLID;
+        patternScale = 1.0;
+        patternFrequency = 1.0;
+        materialType = GLASS;
+        useFresnel = true;
+        fresnelF0 = 0.04;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.2;
+        diffuseCoeff = 1.0;
+        specularCoeff = 1.1;
+        advancedShading = true;
+        smoothSampling = true;
+        overlayLighting = true;
+        # IMAGE OVERLAY BLOCK-01
+        [
+            useImageOverlay = true;
+            imagePath = "[u+1f375]";
+            imageWidth = 200;
+            imageHeight = 200;
+            imageUOffset = -256;
+            imageVOffset = -50;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+        # IMAGE OVERLAY BLOCK-02
+        [
+            useImageOverlay = true;
+            imagePath = "[u+1f1f9][u+1f1f7]";
+            imageWidth = 100;
+            imageHeight = 100;
+            imageUOffset = -256;
+            imageVOffset = -205;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+        # TEXT OVERLAY BLOCK-01
+        [
+            useTextOverlay = true;
+            word = Çay;
+            textColor = 0xFFB71C1C;
+            gradientColor = 0x00000000;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 90;
+            textUOffset = -256;
+            textVOffset = 130;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+        # TEXT OVERLAY BLOCK-02
+        [
+            useTextOverlay = true;
+            word = Keyfi;
+            textColor = 0xFF4E342E;
+            gradientColor = 0x00000000;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 60;
+            textUOffset = -256;
+            textVOffset = 220;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+    };
+
+
+### PRESET 28: Rose Gold Ring Surface (Roze Altın Yüzey)
+Overlay: none
+
+material = GeneratedMaterial rosegold {
+        color1 = 0xFFE0A899;
+        color2 = 0xFFF6D1C1;
+        ior = 1.0;
+        reflectivity = 0.40;
+        transparency = 0.0;
+        shininess = 150.0;
+        roughness = 0.12;
+        pattern = SOLID;
+        patternScale = 1.0;
+        patternFrequency = 1.0;
+        materialType = METAL;
+        useFresnel = true;
+        fresnelF0 = 0.80;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.3;
+        diffuseCoeff = 1.1;
+        specularCoeff = 1.2;
+        advancedShading = true;
+    };
+
+
+### PRESET 29: Ocean Wave Plastic (Okyanus Dalgalı Plastik)
+Overlay: text
+
+material = GeneratedMaterial oceanwave {
+        color1 = 0xFF29B6F6;
+        color2 = 0xFF01579B;
+        ior = 1.0;
+        reflectivity = 0.10;
+        transparency = 0.0;
+        shininess = 100.0;
+        roughness = 0.15;
+        pattern = WAVES;
+        patternScale = 1.5;
+        patternFrequency = 1.0;
+        materialType = PLASTIC;
+        useFresnel = true;
+        fresnelF0 = 0.04;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.2;
+        diffuseCoeff = 1.05;
+        specularCoeff = 1.0;
+        advancedShading = true;
+        # TEXT OVERLAY BLOCK-01
+        [
+            useTextOverlay = true;
+            word = Ocean;
+            textColor = 0xFFFFFFFF;
+            gradientColor = 0xFFB2EBF2;
+            gradientType = vertical;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 130;
+            textUOffset = -256;
+            textVOffset = 0;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+    };
+
+
+### PRESET 30: Midnight Spiral Silk (Gece Mavisi Sarmal İpek)
+Overlay: image + text
+
+material = GeneratedMaterial midnightsilk {
+        color1 = 0xFF3949AB;
+        color2 = 0xFF0D1033;
+        ior = 1.0;
+        reflectivity = 0.08;
+        transparency = 0.0;
+        shininess = 60.0;
+        roughness = 0.30;
+        pattern = SPIRAL;
+        patternScale = 1.5;
+        patternFrequency = 1.0;
+        materialType = SILK;
+        useFresnel = true;
+        fresnelF0 = 0.06;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.35;
+        diffuseCoeff = 1.1;
+        specularCoeff = 1.0;
+        advancedShading = true;
+        smoothSampling = true;
+        overlayLighting = true;
+        # IMAGE OVERLAY BLOCK-01
+        [
+            useImageOverlay = true;
+            imagePath = "[u+1f319]";
+            imageWidth = 200;
+            imageHeight = 200;
+            imageUOffset = -256;
+            imageVOffset = -50;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+        # TEXT OVERLAY BLOCK-01
+        [
+            useTextOverlay = true;
+            word = Night;
+            textColor = 0xFFFFF59D;
+            gradientColor = 0x00000000;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 90;
+            textUOffset = -256;
+            textVOffset = 130;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+    };
+
+
+### PRESET 31: Zebra Print Leather (Zebra Desenli Deri)
+Overlay: none
+
+material = GeneratedMaterial zebraleather {
+        color1 = 0xFFF5F5F5;
+        color2 = 0xFF1B1B1B;
+        ior = 1.0;
+        reflectivity = 0.04;
+        transparency = 0.0;
+        shininess = 30.0;
+        roughness = 0.50;
+        pattern = ZEBRA;
+        patternScale = 1.8;
+        patternFrequency = 1.0;
+        materialType = LEATHER;
+        useFresnel = false;
+        fresnelF0 = 0.04;
+        useNormalMap = true;
+        useDisplacement = false;
+        displacementScale = 0.10;
+        ambientCoeff = 1.2;
+        diffuseCoeff = 1.05;
+        specularCoeff = 0.8;
+        advancedShading = true;
+    };
+
+
+### PRESET 32: Sunset Radial Ceramic (Gün Batımı Dairesel Seramik)
+Overlay: text
+
+material = GeneratedMaterial sunset {
+        color1 = 0xFFFFB74D;
+        color2 = 0xFF6A1B9A;
+        ior = 1.0;
+        reflectivity = 0.10;
+        transparency = 0.0;
+        shininess = 100.0;
+        roughness = 0.12;
+        pattern = RADIAL_GRADIENT;
+        patternScale = 1.2;
+        patternFrequency = 1.0;
+        materialType = CERAMIC;
+        useFresnel = true;
+        fresnelF0 = 0.05;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.2;
+        diffuseCoeff = 1.0;
+        specularCoeff = 1.0;
+        advancedShading = true;
+        # TEXT OVERLAY BLOCK-01
+        [
+            useTextOverlay = true;
+            word = Sunset;
+            textColor = 0xFFFFF176;
+            gradientColor = 0xFFFF5722;
+            gradientType = radial;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 120;
+            textUOffset = -256;
+            textVOffset = 0;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+    };
+
+
+### PRESET 33: Striped Candy Plastic (Çizgili Şeker Plastiği)
+Overlay: image
+
+material = GeneratedMaterial candy {
+        color1 = 0xFFE53935;
+        color2 = 0xFFFFFFFF;
+        ior = 1.0;
+        reflectivity = 0.12;
+        transparency = 0.0;
+        shininess = 120.0;
+        roughness = 0.10;
+        pattern = STRIPES;
+        patternScale = 1.0;
+        patternFrequency = 0.6;
+        materialType = PLASTIC;
+        useFresnel = true;
+        fresnelF0 = 0.04;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.2;
+        diffuseCoeff = 1.0;
+        specularCoeff = 1.1;
+        advancedShading = true;
+        # IMAGE OVERLAY BLOCK-01
+        [
+            useImageOverlay = true;
+            imagePath = "[u+1f36d]";
+            imageWidth = 220;
+            imageHeight = 220;
+            imageUOffset = -256;
+            imageVOffset = 0;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+    };
+
+
+### PRESET 34: Horizon Gradient Metal (Yatay Geçişli Metal)
+Overlay: 2 images + text
+
+material = GeneratedMaterial horizonmetal {
+        color1 = 0xFF80CBC4;
+        color2 = 0xFF283593;
+        ior = 1.0;
+        reflectivity = 0.35;
+        transparency = 0.0;
+        shininess = 110.0;
+        roughness = 0.20;
+        pattern = HORIZONTAL_GRADIENT;
+        patternScale = 1.0;
+        patternFrequency = 1.0;
+        materialType = METAL;
+        useFresnel = true;
+        fresnelF0 = 0.70;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.3;
+        diffuseCoeff = 1.1;
+        specularCoeff = 1.2;
+        advancedShading = true;
+        smoothSampling = true;
+        overlayLighting = true;
+        # IMAGE OVERLAY BLOCK-01
+        [
+            useImageOverlay = true;
+            imagePath = "[u+1f30d]";
+            imageWidth = 200;
+            imageHeight = 200;
+            imageUOffset = -256;
+            imageVOffset = -50;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+        # IMAGE OVERLAY BLOCK-02
+        [
+            useImageOverlay = true;
+            imagePath = "[u+2b50]";
+            imageWidth = 100;
+            imageHeight = 100;
+            imageUOffset = -256;
+            imageVOffset = -205;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+        # TEXT OVERLAY BLOCK-01
+        [
+            useTextOverlay = true;
+            word = World;
+            textColor = 0xFFFFFFFF;
+            gradientColor = 0x00000000;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 90;
+            textUOffset = -256;
+            textVOffset = 130;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+    };
+
+
+### PRESET 35: Custom Matte Poster Surface (Özel Mat Afiş Yüzeyi)
+Overlay: image + 2 texts
+
+material = GeneratedMaterial poster {
+        color1 = 0xFFFFF8E1;
+        color2 = 0xFFFFECB3;
+        ior = 1.0;
+        reflectivity = 0.0;
+        transparency = 0.0;
+        shininess = 16.0;
+        roughness = 0.70;
+        pattern = NOISE;
+        patternScale = 3.0;
+        patternFrequency = 1.0;
+        materialType = CUSTOM;
+        useFresnel = false;
+        fresnelF0 = 0.04;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.8;
+        diffuseCoeff = 1.0;
+        specularCoeff = 0.5;
+        advancedShading = true;
+        smoothSampling = true;
+        overlayLighting = true;
+        # IMAGE OVERLAY BLOCK-01
+        [
+            useImageOverlay = true;
+            imagePath = "[u+1f1f9][u+1f1f7]";
+            imageWidth = 200;
+            imageHeight = 200;
+            imageUOffset = -256;
+            imageVOffset = -50;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+        # TEXT OVERLAY BLOCK-01
+        [
+            useTextOverlay = true;
+            word = Türkiye;
+            textColor = 0xFFE30A17;
+            gradientColor = 0x00000000;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 90;
+            textUOffset = -256;
+            textVOffset = 130;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+        # TEXT OVERLAY BLOCK-02
+        [
+            useTextOverlay = true;
+            word = [u+2764];
+            textColor = 0xFFE30A17;
+            gradientColor = 0x00000000;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 70;
+            textUOffset = -256;
+            textVOffset = -205;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+    };
+
+
+### PRESET 36: Snowy Winter Globe (Karlı Kış Küresi)
+Overlay: 2 images + 2 texts
+
+material = GeneratedMaterial wintersnow {
+        color1 = 0xFFE1F5FE;
+        color2 = 0xFF81D4FA;
+        ior = 1.33;
+        reflectivity = 0.14;
+        transparency = 0.65;
+        shininess = 200.0;
+        roughness = 0.08;
+        pattern = DOTS;
+        patternScale = 4.0;
+        patternFrequency = 1.0;
+        materialType = SNOW_GLOBE;
+        useFresnel = true;
+        fresnelF0 = 0.03;
+        useNormalMap = false;
+        useDisplacement = false;
+        displacementScale = 0.0;
+        ambientCoeff = 1.4;
+        diffuseCoeff = 1.0;
+        specularCoeff = 1.1;
+        advancedShading = true;
+        # IMAGE OVERLAY BLOCK-01
+        [
+            useImageOverlay = true;
+            imagePath = "[u+26c4]";
+            imageWidth = 200;
+            imageHeight = 200;
+            imageUOffset = -256;
+            imageVOffset = -50;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+        # IMAGE OVERLAY BLOCK-02
+        [
+            useImageOverlay = true;
+            imagePath = "[u+2744]";
+            imageWidth = 100;
+            imageHeight = 100;
+            imageUOffset = -256;
+            imageVOffset = -205;
+            imageRotateX = 0;
+            imageRotateY = 0;
+        ];
+        # TEXT OVERLAY BLOCK-01
+        [
+            useTextOverlay = true;
+            word = Winter;
+            textColor = 0xFF0D47A1;
+            gradientColor = 0x00000000;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 90;
+            textUOffset = -256;
+            textVOffset = 130;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+        # TEXT OVERLAY BLOCK-02
+        [
+            useTextOverlay = true;
+            word = 2027;
+            textColor = 0xFF01579B;
+            gradientColor = 0x00000000;
+            gradientType = horizontal;
+            fontFamily = Arial;
+            fontStyle = 1;
+            fontSize = 60;
+            textUOffset = -256;
+            textVOffset = 220;
+            textRotateX = 0;
+            textRotateY = 0;
+        ];
+    };
+
+
+--------------------------------------------------------------------------------
+3. Practical Tips & Usage Notes
+--------------------------------------------------------------------------------
+1) Emoji codes in imagePath:
+   Emoji can be drawn on a sphere without external files:
+       [
+           useImageOverlay = true;
+           imagePath = "[u+1f1f9][u+1f1f7]";
+       ];
+
+2) Facing the camera:
+   With a camera on the +Z side looking at an unrotated sphere, an offset of -256 in
+   imageUOffset / textUOffset places the overlay on the front face. An offset of 0 places
+   it on the +X side.
+
+3) Using image and text together:
+   Move the image up (negative imageVOffset) and the text down (positive textVOffset)
+   so they do not cover each other. Long words need a smaller fontSize. Apply the same
+   idea when adding a second image or text block.
+
+4) Text on transparent materials:
+   When transparency is above 0, the ray tracer also treats the overlay areas as
+   transparent, so text and images can look faint. Lower transparency if needed.
+
+5) Brightening dark or shadowed surfaces:
+   Increase ambientCoeff (e.g., 1.5 to 2.5) to reveal surface details in shadowed areas
+   without increasing scene light intensity.
+
+6) Surface relief (useNormalMap) and cavity darkening (useDisplacement):
+   Both effects scale with displacementScale. If displacementScale is left at 0.0 while
+   enabled, a default strength of 0.3 is applied.
+
+7) Saving a scene:
+   A material with at most one image and one text overlay is saved in the flat format.
+   With two or more overlays of either kind, it is saved in the block format.
+================================================================================
